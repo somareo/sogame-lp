@@ -102,7 +102,11 @@
     html, body { overflow-x: clip; }
     body { margin: 0; font-family: var(--sw-font-body); color: var(--ink); font-size: 16px; -webkit-font-smoothing: antialiased; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    h1, h2, h3 { word-break: auto-phrase; }
+    h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+    html { touch-action: manipulation; -webkit-tap-highlight-color: rgba(30, 94, 66, .15); }
+    .skip { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; transition: top .15s; }
+    .skip:focus { top: 12px; }
+    main:focus { outline: none; }
     a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #E0A526; outline-offset: 3px; }
 
     /* ---------- ヘッダー：白い帯。左に屋号、右に電話 ---------- */
@@ -544,18 +548,16 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#content">本文へ移動</a>
   <h1 class="sr-only" id="top">愛媛県西条市の屋根修理・雨漏り・外壁・雨樋の修理｜十亀建築板金工業所</h1>
 
   <header class="site-header">
-    <a class="logo" href="#top"><small>愛媛県西条市の板金屋</small><span>十亀建築板金工業所</span></a>
+    <a class="logo" href="#top"><small>愛媛県西条市の板金屋</small><span translate="no">十亀建築板金工業所</span></a>
     <nav class="gnav" aria-label="ページ内の案内">
       <a href="#service">修理内容</a>
       <a href="#farm">鶏舎・倉庫</a>
-      <a href="#small">小さな仕事</a>
       <a href="#cases">施工イメージ</a>
-      <a href="#about">職人について</a>
-      <a href="#price">直接頼むと</a>
-      <a href="#faq">よくある質問</a>
+      <a href="#flow">ご相談の流れ</a>
       <a href="#company">会社概要</a>
     </nav>
     <a class="head-tel" href="tel:08039209275"><small>お見積り・点検は無料</small><span>080-3920-9275</span></a>
@@ -564,7 +566,7 @@
   <div id="world"></div>
   <canvas id="flow-bg" aria-hidden="true"></canvas>
 
-  <main class="after">
+  <main class="after" id="content" tabindex="-1">
     <section class="free" aria-label="無料でできること">
       <div class="wrap">
         <div class="panel">
@@ -869,7 +871,7 @@
     <footer><b>十亀建築板金工業所</b>愛媛県西条市丹原町願連寺102-2　TEL 080-3920-9275<br />&copy; 十亀建築板金工業所</footer>
   </main>
 
-  <a class="fab" href="tel:08039209275">電話で無料相談 080-3920-9275</a>
+  <a class="fab" href="tel:08039209275">電話で相談する（無料）080-3920-9275</a>
 
   <script src="scroll-world.js?v=5"></script>
   <script>
@@ -890,8 +892,9 @@
           id: 'intro', label: 'はじめに', still: still('intro'), clip: clip('intro'), clipMobile: clipM('intro'),
           accent: '#1E5E42', scroll: 1.6, linger: 0.4,
           title: '家の屋根から、鶏舎・倉庫の大屋根まで。西条の板金屋です',
-          body: '台風で傷んだ住宅の屋根から、鶏舎や倉庫の広い屋根、物置の小さな修理まで。地元の職人が直接お受けします。お見積り・点検は無料です。',
-          cta: { secondary: { label: '動画を飛ばして内容を見る', href: '#service' } },
+          body: '台風で傷んだ住宅の屋根から、鶏舎や倉庫の広い屋根、物置の小さな修理まで。西条市丹原町の板金職人が、直接お受けします。お見積り・点検は無料です。',
+          cta: { primary: { label: '電話で相談する（無料）', href: 'tel:08039209275' },
+                 secondary: { label: '動画を飛ばして内容を見る', href: '#service' } },
         },
         {
           id: 'roof', label: '屋根', still: still('roof'), clip: clip('roof'), clipMobile: clipM('roof'),
@@ -916,7 +919,7 @@
           accent: '#1E5E42', scroll: 1.6, linger: 0.3,
           title: '家と家族を、一緒に守りましょう',
           body: 'お見積り・ご相談・点検は無料です。お気軽にお電話ください。',
-          cta: { primary: { label: '電話する 080-3920-9275', href: 'tel:08039209275' },
+          cta: { primary: { label: '電話で相談する（無料）', href: 'tel:08039209275' },
                  secondary: { label: '修理内容を見る', href: '#service' } },
         },
       ],
