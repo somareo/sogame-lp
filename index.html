@@ -327,16 +327,20 @@
       .head-tel { margin-left: auto; }
     }
     @media (max-width: 860px) {
-      :root { --header-h: 60px; }
+      :root, .sw-root { --header-h: 60px; }
       .logo span { font-size: 1.12rem; }
       .logo small { font-size: .68rem; }
 
       .head-tel { display: none; }
       .logo span { white-space: nowrap; }
       .sw-hint { display: none; }
-      .sw-copy { left: 12px; right: 12px; width: auto; padding: 20px 20px 22px; bottom: calc(76px + env(safe-area-inset-bottom)); }
-      .sw-copy__title { font-size: 1.45rem; }
-      .sw-copy__body { font-size: .94rem; line-height: 1.8; }
+      /* 映像が主役。文章の板は小さく、下の電話ボタンのすぐ上に置く */
+      .sw-copy { left: 12px; right: 12px; width: auto; padding: 14px 16px; border-radius: 12px; bottom: calc(88px + env(safe-area-inset-bottom)); }
+      .sw-copy__title { font-size: clamp(1.05rem, 5vw, 1.2rem); line-height: 1.45; }
+      .sw-copy__body { margin-top: 6px; font-size: .875rem; line-height: 1.65; }
+      .sw-copy__cta { margin-top: 2px; }
+      .sw-copy .sw-btn--primary { display: none; }   /* 電話ボタンは画面の下にいつも出ている */
+      .sw-copy .sw-btn--ghost { border: 0; padding: 10px 0; font-size: .875rem; color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
       .trouble article { grid-template-columns: 1fr; gap: 18px; }
       .direct .intro { grid-template-columns: 1fr; }
       .direct figure { margin: 0 calc(-1 * clamp(20px, 6vw, 80px)); }
@@ -355,7 +359,9 @@
       .farm-list li, .farm-list li + li { padding: 18px 0; border-left: 0; border-bottom: 1px solid rgba(255,255,255,.18); }
       .direct .points div { border-left: 0; border-top: 1px solid var(--line); }
       .direct .points div:first-child { border-top: 0; }
-      .company th { width: 6em; }
+      .company th { width: 4.6em; padding-left: 0; padding-right: 10px; }
+      .company td { padding-left: 0; padding-right: 0; }
+      .company td a { display: inline-block; padding: 10px 0; margin: -10px 0; }
       .fab {
         display: flex; align-items: center; justify-content: center; gap: .6em;
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
@@ -550,9 +556,20 @@
     @media (prefers-reduced-motion: reduce) { .farm-pin::after { height: 32px; } .farm-stick { position: static; } }
 
     @media (max-width: 860px) {
+      /* 鶏舎の動画：縦長の映像を、ヘッダーと電話ボタンのあいだいっぱいに見せる */
+      .farm-stick { top: calc(var(--header-h) + 8px); }
+      .farm-fig { width: auto; margin: 0 calc(-1 * clamp(8px, 2vw, 16px)); }
+      .farm-fig video {
+        aspect-ratio: auto;
+        height: calc(100vh - var(--header-h) - 88px);
+        height: calc(100svh - var(--header-h) - 88px - env(safe-area-inset-bottom));
+      }
+      .farm-pin::after { height: 90vh; }
+      .farm-list { margin-top: 24px; }
       .panel { grid-template-columns: auto 1fr; }
       .panel .tel-btn { grid-column: 1 / -1; }
-      .panel .face { width: 64px; height: 64px; }
+      .panel { align-items: start; }
+      .panel .face { width: 56px; height: 56px; }
       .call .panel { grid-template-columns: 1fr; }
       .call .panel .face { width: 88px; height: 88px; }
       .tel-btn { width: 100%; }
@@ -700,7 +717,7 @@
         <div class="farm-pin">
         <div class="farm-stick">
         <figure class="farm-fig">
-          <video class="farm-vid" muted playsinline preload="none" poster="assets/farm-1.webp" data-src="assets/vid/farm.mp4" aria-label="鶏舎の模型。サビた屋根が、職人の手で新しい金属板に張り替わっていく"></video>
+          <video class="farm-vid" muted playsinline preload="none" poster="assets/farm-1.webp" data-src="assets/vid/farm.mp4" data-src-m="assets/vid/farm-m.mp4" aria-label="鶏舎の模型。サビた屋根が、職人の手で新しい金属板に張り替わっていく"></video>
         </figure>
         </div>
         </div>
@@ -984,13 +1001,15 @@
 
   <div class="fab-bar"><a class="fab" href="tel:08039209275"><small>電話で相談する（無料）</small>080-3920-9275</a><a class="fab-line" data-line hidden href="#" target="_blank" rel="noopener">LINE</a></div>
 
-  <script src="scroll-world.js?v=5"></script>
+  <script src="scroll-world.js?v=6"></script>
   <script>
     // モデルの家1軒で、屋根 → 外壁 → 雨樋の傷みに寄って、その場で直していく。
     // 映像の順番: intro(全体→屋根) / roof(屋根が直る) / to-wall / wall(外壁が直る) / to-gutter / gutter(雨樋が直る) / home(引いて全体)
     const still = id => `assets/${id}.webp`;
     const clip = id => `assets/vid/${id}.mp4`;
     const clipM = id => `assets/vid/${id}-m.mp4`;
+    const phone = matchMedia('(max-width: 860px)').matches;
+    const text = (pc, sp) => phone ? sp : pc;   // スマホでは短い文章にする
 
     mountScrollWorld(document.getElementById('world'), {
       nav: false,          // ヘッダーは自前（.site-header）
@@ -1003,7 +1022,8 @@
           id: 'intro', label: 'はじめに', still: still('intro'), clip: clip('intro'), clipMobile: clipM('intro'),
           accent: '#1E5E42', scroll: 1.6, linger: 0.4,
           title: '屋根のめくれ、雨漏り。\n西条の板金職人が見に伺います',
-          body: '家の屋根・外壁・雨樋から、鶏舎や倉庫の広い屋根まで。丹原町で三代続く板金屋が、相談から工事まで直接お受けします。点検とお見積りは無料です。',
+          body: text('家の屋根・外壁・雨樋から、鶏舎や倉庫の広い屋根まで。丹原町で三代続く板金屋が、相談から工事まで直接お受けします。点検とお見積りは無料です。',
+            '丹原町で三代続く板金屋です。点検とお見積りは無料です。'),
           cta: { primary: { label: '電話で相談する（無料）', href: 'tel:08039209275' },
                  secondary: { label: '動画を飛ばして内容を見る', href: '#service' } },
         },
@@ -1011,19 +1031,22 @@
           id: 'roof', label: '屋根', still: still('roof'), clip: clip('roof'), clipMobile: clipM('roof'),
           accent: '#1E5E42', scroll: 1.5, linger: 0.35,
           title: 'めくれた屋根は、雨漏りの入口',
-          body: '放っておくと、すき間から入った雨水が下地の木材を腐らせ、天井のシミや雨漏りにつながります。小さいうちなら、部分的な修理で済むことがあります。',
+          body: text('放っておくと、すき間から入った雨水が下地の木材を腐らせ、天井のシミや雨漏りにつながります。小さいうちなら、部分的な修理で済むことがあります。',
+            '雨水が下地の木材を腐らせます。小さいうちなら、部分的な修理で済むことがあります。'),
         },
         {
           id: 'wall', label: '外壁', still: still('wall'), clip: clip('wall'), clipMobile: clipM('wall'),
           accent: '#1E5E42', scroll: 1.5, linger: 0.35,
           title: 'ひびから、家は傷みはじめる',
-          body: '放っておくと、ひびから入った雨水が壁の中の下地を傷め、サビやカビが広がります。表面は小さなひびでも、中では傷みが進んでいることがあります。',
+          body: text('放っておくと、ひびから入った雨水が壁の中の下地を傷め、サビやカビが広がります。表面は小さなひびでも、中では傷みが進んでいることがあります。',
+            '入った雨水が壁の中を傷めます。表面は小さなひびでも、中で進んでいることがあります。'),
         },
         {
           id: 'gutter', label: '雨樋', still: still('gutter'), clip: clip('gutter'), clipMobile: clipM('gutter'),
           accent: '#1E5E42', scroll: 1.5, linger: 0.35,
           title: '雨樋が壊れると、雨は壁を伝う',
-          body: '放っておくと、あふれた雨水が外壁を伝って汚れやひびの原因になり、家の土台まわりまで傷めます。',
+          body: text('放っておくと、あふれた雨水が外壁を伝って汚れやひびの原因になり、家の土台まわりまで傷めます。',
+            'あふれた雨水が外壁の汚れやひびの原因になり、土台まわりまで傷めます。'),
         },
         {
           id: 'home', label: 'ご相談', still: still('home'), clip: clip('home'), clipMobile: clipM('home'),
@@ -1045,16 +1068,28 @@
       const v = document.querySelector('.farm-vid');
       if (!v) return;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { v.poster = 'assets/farm-after.webp'; return; }
+      if (phone) v.poster = 'assets/farm-m.webp';
+      if (reduce) { v.poster = phone ? 'assets/farm-after-m.webp' : 'assets/farm-after.webp'; return; }
       let ready = false, target = 0, ticking = false;
       const io = new IntersectionObserver(es => {
-        if (!es.some(e => e.isIntersecting) || v.src) return;
-        fetch(v.dataset.src).then(r => r.blob()).then(b => {
-          v.src = URL.createObjectURL(b);
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        fetch(phone ? v.dataset.srcM : v.dataset.src).then(r => r.ok ? r.blob() : Promise.reject(new Error(r.status))).then(b => {
           v.addEventListener('loadedmetadata', () => { ready = true; update(); }, { once: true });
-        });
+          v.preload = 'auto';   // noneのままだと、iPhoneでは読み込みが始まらない
+          v.src = URL.createObjectURL(b);
+          // この読み込み方が使えないブラウザでは、ファイルを直接読む
+          v.addEventListener('error', () => { v.src = phone ? v.dataset.srcM : v.dataset.src; v.load(); if (phone) prime(); }, { once: true });
+          v.load();
+          if (phone) prime();
+        }).catch(() => io.observe(v));
       }, { rootMargin: '600px 0px' });
       io.observe(v);
+      // iPhoneは一度も再生していない動画のコマを描かないので、一瞬だけ再生して止める
+      function prime() {
+        const q = v.play();
+        if (q) q.then(() => { v.pause(); update(); }).catch(() => addEventListener('touchend', prime, { once: true, passive: true }));
+      }
       function update() {
         ticking = false;
         if (!ready) return;
@@ -1123,13 +1158,18 @@
       const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
       const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const U = k => gl.getUniformLocation(pr, k); const ur = U('r'), ut = U('t'), us = U('sc'), um = U('m'), ums = U('ms');
-      const SCALE = 0.5;   // 半分の解像度で描いて拡大（なめらかな模様なので見た目は変わらず、軽い）
+      const SCALE = phone ? 0.3 : 0.5;   // 半分の解像度で描いて拡大（なめらかな模様なので見た目は変わらず、軽い）
       const size = () => { cv.width = Math.round(innerWidth * SCALE); cv.height = Math.round(innerHeight * SCALE); gl.viewport(0, 0, cv.width, cv.height); };
-      size(); addEventListener('resize', size);
+      // スマホはアドレスバーの出入りでもresizeが起きる。幅が変わったときだけ作り直す（ちらつき防止）
+      let sizedW = innerWidth;
+      size(); addEventListener('resize', () => { if (phone && innerWidth === sizedW) return; sizedW = innerWidth; size(); });
       let mx = .5, my = .5, tmx = .5, tmy = .5, mstr = 0, tstr = 0;
       addEventListener('pointermove', e => { tmx = e.clientX / innerWidth; tmy = 1 - e.clientY / innerHeight; tstr = 1; }, { passive: true });
       let t0 = performance.now(), last = 0;
       function frame(now) {
+        // スマホは1秒30回までにして、動画のコマ送りと電池の負担を軽くする
+        if (phone && !reduce && now - last < 32) { requestAnimationFrame(frame); return; }
+        last = now;
         if (!document.hidden && after.getBoundingClientRect().top < innerHeight) {
           mx += (tmx - mx) * .06; my += (tmy - my) * .06; mstr += (tstr - mstr) * .04; tstr *= .985;
           const ar = after.getBoundingClientRect();
