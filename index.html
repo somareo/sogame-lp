@@ -593,20 +593,6 @@
       .fab-line { display: flex; align-items: center; justify-content: center; padding: 0 20px env(safe-area-inset-bottom); background: #06C755; color: #fff; font-weight: 700; text-decoration: none; }
       .fab-line[hidden] { display: none; }
     }
-    /* 三代の歩み：本当に順番があるので、線でつなぐ */
-    .lineage { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
-    .lineage::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: linear-gradient(90deg, rgba(30,94,66,.25), var(--green)); }
-    .lineage li { position: relative; padding: 30px 24px 0 0; line-height: 1.8; color: var(--ink); }
-    .lineage li::before { content: ""; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--green); box-sizing: border-box; }
-    .lineage li.is-now::before { background: var(--green); box-shadow: 0 0 0 5px rgba(30,94,66,.15); }
-    .lineage b { display: block; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.15rem; color: var(--ink); }
-    .lineage li.is-now b { color: var(--green); }
-    @media (max-width: 860px) {
-      .lineage { grid-template-columns: 1fr; gap: 18px; padding-left: 28px; }
-      .lineage::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(30,94,66,.25), var(--green)); }
-      .lineage li { padding: 0; }
-      .lineage li::before { left: -28px; top: 5px; }
-    }
   </style>
 </head>
 <body>
@@ -784,11 +770,6 @@
             <img src="assets/photo/craftsman-roof-tone.jpg" alt="屋根の上で、新しい金属の波板をインパクトドライバーで留めている職人" width="1479" height="1109" loading="lazy" />
           </figure>
         </div>
-        <ol class="lineage" aria-label="三代の歩み">
-          <li><b>初代</b>30歳で独立し、板金屋をはじめる</li>
-          <li><b>二代目</b>15歳でこの道に入り、跡を継ぐ</li>
-          <li class="is-now"><b>三代目（いまの代表）</b>18歳から屋根に上がり、30年以上</li>
-        </ol>
         <div class="points">
           <div>
             <h3>まずは無料で見てもらえる</h3>
