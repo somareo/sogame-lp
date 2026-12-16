@@ -172,9 +172,10 @@
 
     /* 職人について */
     .direct { background: var(--steel); }
-    .direct .intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
-    .direct figure { margin: 0; }
-    .direct figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    /* 職人の写真は大きく、画面の右端まで裁ち落として「置いた」感を出す */
+    .direct .intro { display: grid; grid-template-columns: 0.85fr 1.25fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .direct figure { margin: 0 calc(-1 * max(clamp(20px, 6vw, 80px), (100vw - 1080px) / 2)) 0 0; }
+    .direct figure img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 30% 50%; }
     .direct .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; background: #fff; }
     .direct .points div { padding: 28px 28px 30px; border-left: 1px solid var(--line); }
     .direct .points div:first-child { border-left: 0; }
@@ -297,6 +298,7 @@
       .sw-copy__body { font-size: .94rem; line-height: 1.8; }
       .trouble article { grid-template-columns: 1fr; gap: 18px; }
       .direct .intro { grid-template-columns: 1fr; }
+      .direct figure { margin: 0 calc(-1 * clamp(20px, 6vw, 80px)); }
       .direct .points { grid-template-columns: 1fr; }
       .route .compare { grid-template-columns: 1fr; gap: 20px; }
       .small .jobs { grid-template-columns: 1fr; }
@@ -426,7 +428,7 @@
             <p class="lead">十亀建築板金工業所は、愛媛県西条市丹原町の板金屋です。電話に出るのも、屋根に上がるのも、地元の職人。家の困りごとを、早く、無理のない費用で解決するお手伝いをします。</p>
           </div>
           <figure>
-            <img src="assets/photo/craftsman-roof.jpg" alt="屋根の上で、新しい金属の波板をインパクトドライバーで留めている職人" width="1479" height="1109" loading="lazy" />
+            <img src="assets/photo/craftsman-roof-tone.jpg" alt="屋根の上で、新しい金属の波板をインパクトドライバーで留めている職人" width="1479" height="1109" loading="lazy" />
           </figure>
         </div>
         <div class="points">
