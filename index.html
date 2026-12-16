@@ -129,7 +129,7 @@
     /* 映像の上の文章は、白い板にのせる */
     .sw-copy {
       top: auto; bottom: 48px; width: min(42vw, 500px);
-      background: #fff; padding: 30px 34px 32px; border-top: 4px solid var(--green);
+      background: #fff; padding: 30px 34px 32px; border-radius: 16px;
       box-shadow: 0 12px 32px rgba(28, 36, 33, .14);
     }
     .sw-copy__title {
@@ -461,43 +461,47 @@
     .trouble p + p { color: var(--ink-soft); }
     .lead { font-size: 1.08rem; }
 
-    /* 濃い緑の板（電話へ進む場所） */
+    /* 相談カード：職人の顔と、ひとこと、電話ボタン。
+       「誰に電話がつながるか」が見えると、かけるハードルが下がる */
     .panel {
-      background: var(--green-deep); color: #fff; border-radius: 20px;
-      padding: clamp(28px, 4.5vw, 56px) clamp(24px, 5vw, 64px);
-      box-shadow: 0 24px 60px -24px rgba(22, 63, 45, .55);
-      position: relative; overflow: hidden; isolation: isolate;
+      display: grid; grid-template-columns: auto 1fr auto; gap: 20px 32px; align-items: center;
+      background: rgba(255, 255, 255, .9); color: var(--ink); border-radius: 20px;
+      padding: clamp(24px, 3.5vw, 40px) clamp(24px, 4vw, 48px);
+      border: 1px solid rgba(28, 36, 33, .07);
+      box-shadow: 0 24px 60px -34px rgba(28, 36, 33, .4);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
-    .panel::before {   /* 波板の山を、ごく薄い縦すじで */
-      content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .07;
-      background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 22px);
-    }
+    .panel .face { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; }
+    .panel strong, .panel h2 { display: block; margin: 0 0 6px; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: clamp(1.3rem, 2.3vw, 1.75rem); line-height: 1.5; color: var(--ink); }
+    .panel p { margin: 0; color: var(--ink-soft); line-height: 1.85; }
     .tel-btn {
-      display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px;
-      padding: 14px 28px 16px; border-radius: 12px; background: #fff; color: var(--green-deep);
-      text-decoration: none; line-height: 1.2; white-space: nowrap; box-sizing: border-box; max-width: 100%; transition: transform .15s, box-shadow .15s;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 14px 30px 16px; border-radius: 12px; background: var(--green); color: #fff;
+      text-decoration: none; line-height: 1.2; white-space: nowrap; box-sizing: border-box; max-width: 100%;
+      box-shadow: 0 10px 24px -12px rgba(30, 94, 66, .7); transition: background .15s, transform .15s;
     }
-    .tel-btn small { font-size: .82rem; font-weight: 700; color: var(--green); }
-    .tel-btn span { font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
-    .tel-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); }
-    .tel-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .tel-btn small { font-size: .84rem; font-weight: 700; color: rgba(255,255,255,.88); }
+    .tel-btn span { font-size: clamp(1.45rem, 2.4vw, 1.8rem); font-weight: 700; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+    .tel-btn:hover { background: var(--green-deep); transform: translateY(-1px); }
+    .tel-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 
     .after .free { padding-top: clamp(40px, 5vw, 64px); padding-bottom: 0; }
-    .free .panel { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: center; }
-    .free .panel strong { color: #fff; display: block; margin-bottom: 10px; font-size: clamp(1.4rem, 2.5vw, 1.95rem); }
-    .free .panel p { color: #D4E2DA; margin: 0; }
-
-    .mid-cta .panel { display: grid; grid-template-columns: 1fr auto; gap: 20px 48px; align-items: center; }
-    .mid-cta h2 { color: #fff; margin: 0 0 .4em; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
-    .mid-cta p { margin: 0; color: #D4E2DA; line-height: 1.9; }
     .after .mid-cta { padding-top: 0; }
+    .free .panel strong { font-size: clamp(1.25rem, 2vw, 1.6rem); }
 
-    .call .panel { text-align: center; padding-top: clamp(44px, 6vw, 80px); padding-bottom: clamp(44px, 6vw, 80px); }
-    .call .panel h2 { color: #fff; }
-    .call .panel p { color: #D4E2DA; }
-    .call .panel .tel-btn { align-items: center; padding: 18px 40px 20px; }
-    .call .panel .tel-btn span { font-size: clamp(1.9rem, 5vw, 3rem); }
-    .call .panel > small { color: #A9C2B5; }
+    .call .panel { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); }
+    .call .panel .face { width: 112px; height: 112px; }
+    .call .panel h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+    .call .panel .tel-btn { padding: 18px 44px 20px; }
+    .call .panel .tel-btn span { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+    .call .panel > small { color: var(--ink-soft); font-size: .9rem; }
+
+    /* ご相談の流れ：本当に順番があるので、番号をふる */
+    .steps ol { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: st; }
+    .steps li { counter-increment: st; position: relative; padding: 0 28px 0 0; line-height: 1.85; color: var(--ink); }
+    .steps li + li { padding-left: 28px; border-left: 1px solid rgba(28, 36, 33, .14); }
+    .steps li::before { content: counter(st); display: block; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--green); margin-bottom: 14px; }
+    .steps b { display: block; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.2rem; margin-bottom: 6px; }
 
     /* 白い板（読む量の多い欄） */
     .small .wrap, .route .wrap {
@@ -521,12 +525,19 @@
     @media (prefers-reduced-motion: reduce) { .farm-pin::after { height: 32px; } .farm-stick { position: static; } }
 
     @media (max-width: 860px) {
-      .free .panel, .mid-cta .panel { grid-template-columns: 1fr; }
-      .tel-btn { width: 100%; align-items: center; }
+      .panel { grid-template-columns: auto 1fr; }
+      .panel .tel-btn { grid-column: 1 / -1; }
+      .panel .face { width: 64px; height: 64px; }
+      .call .panel { grid-template-columns: 1fr; }
+      .call .panel .face { width: 88px; height: 88px; }
+      .tel-btn { width: 100%; }
+      .steps ol { grid-template-columns: 1fr; gap: 24px; }
+      .steps li, .steps li + li { padding: 0; border-left: 0; }
+      .steps li::before { font-size: 2rem; margin-bottom: 8px; }
       .tel-btn { padding-left: 12px; padding-right: 12px; }
       .call .panel .tel-btn { padding: 16px 12px 18px; }
       .call .panel .tel-btn span { font-size: 1.75rem; }
-      .panel { border-radius: 16px; }
+      .panel { border-radius: 16px; padding: 22px 20px; gap: 16px; }
       .small .wrap, .route .wrap { border-radius: 16px; margin: 0 calc(-1 * clamp(8px, 2vw, 16px)); padding: 28px 20px; }
       .trouble article { grid-template-columns: 1fr; }
     }
@@ -557,11 +568,12 @@
     <section class="free" aria-label="無料でできること">
       <div class="wrap">
         <div class="panel">
+          <img class="face" src="assets/photo/avatar.jpg" alt="" width="88" height="88" loading="lazy" />
           <div>
             <strong>お見積り・ご相談・点検は、無料です。</strong>
             <p>「これって直したほうがいい？」という段階でも大丈夫です。見てもらってから、直すかどうかを決めてください。</p>
           </div>
-          <a class="tel-btn" href="tel:08039209275"><small>電話で無料点検を頼む</small><span>080-3920-9275</span></a>
+          <a class="tel-btn" href="tel:08039209275"><small>電話で相談する</small><span>080-3920-9275</span></a>
         </div>
       </div>
     </section>
@@ -685,11 +697,12 @@
     <section class="mid-cta" aria-label="電話で相談する">
       <div class="wrap">
         <div class="panel">
+          <img class="face" src="assets/photo/avatar.jpg" alt="" width="88" height="88" loading="lazy" />
           <div>
             <h2>「うちも同じかも」と思ったら</h2>
             <p>写真を撮って送る必要はありません。お電話いただければ、職人が見に伺います。点検とお見積りは無料です。</p>
           </div>
-          <a class="tel-btn" href="tel:08039209275"><small>職人に直接つながります</small><span>080-3920-9275</span></a>
+          <a class="tel-btn" href="tel:08039209275"><small>電話で相談する</small><span>080-3920-9275</span></a>
         </div>
       </div>
     </section>
@@ -771,6 +784,17 @@
       </div>
     </section>
 
+    <section class="steps" id="flow">
+      <div class="wrap">
+        <h2>ご相談から工事まで</h2>
+        <ol>
+          <li><b>お電話でご相談</b>気になっている場所と、おおよその様子を教えてください。電話に出るのは職人です。</li>
+          <li><b>現地で点検・お見積り</b>職人が伺って状態を見て、直し方と費用をご説明します。ここまで無料です。</li>
+          <li><b>納得してから工事</b>お見積りを見てから、直すかどうかを決めてください。お断りいただいても費用はかかりません。</li>
+        </ol>
+      </div>
+    </section>
+
     <section class="faq" id="faq">
       <div class="wrap">
         <h2>よくある質問</h2>
@@ -819,9 +843,10 @@
     <section class="call" id="contact">
       <div class="wrap">
         <div class="panel">
+          <img class="face" src="assets/photo/avatar.jpg" alt="" width="112" height="112" loading="lazy" />
           <h2>大事になる前に、お電話ください</h2>
           <p>お見積り・ご相談・点検は無料です。西条市を中心に、愛媛県内でうかがいます。</p>
-          <a class="tel-btn" href="tel:08039209275"><small>電話で無料相談</small><span>080-3920-9275</span></a>
+          <a class="tel-btn" href="tel:08039209275"><small>電話で相談する</small><span>080-3920-9275</span></a>
           <small>十亀建築板金工業所　代表 十亀 文一</small>
         </div>
       </div>
