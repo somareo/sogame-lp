@@ -209,23 +209,58 @@
     .small .jobs b { display: block; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.15rem; margin-bottom: 2px; }
     .small .note { margin: 24px 0 0; line-height: 1.9; color: var(--ink-soft); }
 
-    /* 頼み方の比較：大手経由と直接。段の数そのものが違いを語る */
-    .route .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; align-items: start; }
-    .flow { margin: 0; padding: 28px 28px 26px; border: 1px solid var(--line); background: #fff; }
-    .flow.is-direct { border: 2px solid var(--green); }
-    .flow figcaption { font-weight: 700; font-size: 1.05rem; margin-bottom: 20px; }
-    .flow.is-direct figcaption { color: var(--green); }
-    .flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
-    .flow li { position: relative; padding: 14px 18px; background: var(--steel); font-weight: 700; line-height: 1.5; }
-    .flow li small { display: block; font-weight: 400; font-size: .85rem; color: var(--ink-soft); margin-top: 2px; }
-    .flow li + li::before {   /* 下向きの矢印 */
-      content: ""; position: absolute; left: 28px; top: -21px; width: 9px; height: 9px;
-      border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg);
+    /* 頼み方の比較：同じ職人にたどり着くまでの「道のり」を2本の線で見せ、
+       そのあとに工事代の差を棒で見せる。箱は使わず、線と点だけで描く */
+    .route h2 { max-width: 20em; }
+    .route .lead { max-width: 38em; }
+    .routes { margin-top: 52px; border-top: 2px solid var(--ink); }
+    .lane { display: grid; grid-template-columns: 11em 1fr; align-items: start; gap: 24px; padding: 34px 0 30px; border-bottom: 1px solid rgba(28,36,33,.14); }
+    .lane-name { margin: 0; padding-top: 2px; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.12rem; line-height: 1.5; }
+    .lane-name small { display: block; font-family: "BIZ UDPGothic", sans-serif; font-weight: 400; font-size: .82rem; color: var(--ink-soft); margin-top: 4px; }
+    .lane.is-direct .lane-name { color: var(--green); }
+    .rail { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+    .rail::before {   /* 道のりの線：最初の点から最後の点まで */
+      content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 2px;
+      background: repeating-linear-gradient(90deg, var(--ink-soft) 0 6px, transparent 6px 11px);
     }
-    .flow li.is-craft { background: var(--green); color: #fff; }
-    .flow li.is-craft small { color: #D4E2DA; }
-    .flow p { margin: 20px 0 0; line-height: 1.9; }
-    .flow.is-direct p { font-weight: 700; color: var(--green); }
+    .lane.is-direct .rail::before { background: var(--green); height: 3px; top: 8.5px; }
+    .rail li { position: relative; padding-top: 32px; text-align: center; font-weight: 700; line-height: 1.45; font-size: .98rem; }
+    .rail li::before {   /* 立ち寄る場所の点 */
+      content: ""; position: absolute; left: 50%; top: 2px; width: 16px; height: 16px; margin-left: -8px;
+      border-radius: 50%; background: #F4F6F5; border: 2px solid var(--ink-soft);
+    }
+    .rail li small { display: block; font-weight: 400; font-size: .8rem; color: var(--ink-soft); margin-top: 3px; }
+    .rail li.is-craft { color: var(--green); }
+    .rail li.is-craft::before { background: var(--green); border-color: var(--green); width: 20px; height: 20px; margin-left: -10px; top: 0; box-shadow: 0 0 0 5px rgba(30,94,66,.14); }
+    .lane.is-direct .rail li:last-child { grid-column: 4; }
+    .rail .fee {   /* 会社を通るたびの上乗せ：線の上に小さく */
+      position: absolute; left: 0; top: -20px; transform: translateX(-50%); white-space: nowrap;
+      font-size: .74rem; font-weight: 700; color: #7A6A4F; letter-spacing: .02em;
+    }
+
+    .cost { margin-top: 64px; }
+    .cost h3 { margin: 0 0 8px; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.6; }
+    .cost > p { margin: 0; line-height: 1.9; color: var(--ink-soft); max-width: 40em; }
+    .bars { margin: 30px 0 0; padding: 0; }
+    .bar-row { display: grid; grid-template-columns: 11em 1fr 9.5em; align-items: center; gap: 24px; padding: 14px 0; }
+    .bar-row dt { font-weight: 700; }
+    .bar-row.is-direct dt { color: var(--green); }
+    .bar-row dd { margin: 0; }
+    .bar { display: flex; gap: 2px; height: 30px; }
+    .bar span { display: block; height: 100%; }
+    .bar .work { flex: 0 0 76.9%; background: var(--green); }
+    .bar .fee-min { flex: 0 0 11.5%; background: #A79C86; }
+    .bar .fee-max { flex: 0 0 11.5%; background: repeating-linear-gradient(135deg, #A79C86 0 2px, transparent 2px 6px); box-shadow: inset 0 0 0 1px #A79C86; }
+    .bar > span:last-child { border-radius: 0 4px 4px 0; }
+    .bar-row .val { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
+    .bar-row .val small { font-weight: 400; font-size: .8rem; color: var(--ink-soft); }
+    .bar-key { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 14px 0 0; padding: 0; list-style: none; font-size: .84rem; color: var(--ink-soft); }
+    .bar-key li { display: flex; align-items: center; gap: 8px; }
+    .bar-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; }
+    .bar-key .k-work { background: var(--green); }
+    .bar-key .k-fee { background: #A79C86; }
+    .bar-key .k-range { background: repeating-linear-gradient(135deg, #A79C86 0 2px, transparent 2px 5px); box-shadow: inset 0 0 0 1px #A79C86; }
+    .cost .fine { margin-top: 18px; font-size: .8rem; line-height: 1.8; color: var(--ink-soft); }
 
     /* ---- 動く背景：波板（トタン）の山と、その上をゆっくり流れる光 ----
        色の帯（無料・鶏舎・電話）にだけ使う。白い面は読みやすさ優先で動かさない */
@@ -300,7 +335,14 @@
       .direct .intro { grid-template-columns: 1fr; }
       .direct figure { margin: 0 calc(-1 * clamp(20px, 6vw, 80px)); }
       .direct .points { grid-template-columns: 1fr; }
-      .route .compare { grid-template-columns: 1fr; gap: 20px; }
+      .lane { grid-template-columns: 1fr; gap: 26px; padding: 26px 0 24px; }
+      .rail li { font-size: .84rem; }
+      .rail li small { font-size: .7rem; }
+      .rail .fee { font-size: .66rem; }
+      .bar-row { grid-template-columns: 1fr 6.2em; gap: 8px 12px; }
+      .bar-row .val { line-height: 1.25; }
+      .bar-row .val small { display: block; }
+      .bar-row dt { grid-column: 1 / -1; }
       .small .jobs { grid-template-columns: 1fr; }
       .farm .farm-head { grid-template-columns: 1fr; }
       .farm-list { grid-template-columns: 1fr; }
@@ -358,10 +400,7 @@
     footer b { color: var(--ink); }
 
     /* 白い箱は「すりガラス」にして、背景の流れを透かす */
-    .direct .points, .flow { background: rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-    .flow { border-color: rgba(28,36,33,.12); }
-    .flow li { background: rgba(255,255,255,.6); }
-    .flow li.is-craft { background: var(--green); }
+    .direct .points { background: rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 
     /* ---- 施工のイメージ（ビフォーアフター）：つまみを左右に動かして比べる ---- */
     .cases .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
@@ -520,7 +559,7 @@
         <div class="grid">
           <article class="case">
             <div class="ba" style="--pos:50%">
-              <img src="assets/cases/ridge_before.webp" alt="直す前：台風で屋根のてっぺんの棟板金がめくれ、下の木材が見えている" width="1200" height="675" loading="lazy" />
+              <img src="assets/cases/ridge_before.webp" alt="直す前：台風で住宅の屋根のてっぺんの棟板金がめくれ、下の木材が見えている" width="1200" height="675" loading="lazy" />
               <img class="ba-after" src="assets/cases/ridge_after.webp" alt="直したあと：新しい棟板金がまっすぐ取り付けられている" width="1200" height="675" loading="lazy" />
               <span class="ba-tag is-before">直す前</span><span class="ba-tag is-after">直したあと</span>
               <input type="range" min="0" max="100" value="50" aria-label="棟板金の、直す前と直したあとを見比べる" />
@@ -532,24 +571,24 @@
           <article class="case">
             <div class="ba" style="--pos:50%">
               <img src="assets/cases/shed_before.webp" alt="直す前：物置のトタン屋根がサビて、穴があいている" width="1200" height="675" loading="lazy" />
-              <img class="ba-after" src="assets/cases/shed_after.webp" alt="直したあと：物置の屋根が新しい金属の波板に張り替えられている" width="1200" height="675" loading="lazy" />
+              <img class="ba-after" src="assets/cases/shed_after.webp" alt="直したあと：物置の屋根が新しいガルバリウムの波板に張り替えられている" width="1200" height="675" loading="lazy" />
               <span class="ba-tag is-before">直す前</span><span class="ba-tag is-after">直したあと</span>
               <input type="range" min="0" max="100" value="50" aria-label="物置の屋根の、直す前と直したあとを見比べる" />
               <span class="ba-line"></span>
             </div>
             <h3>サビて穴があいた物置の屋根</h3>
-            <dl><dt>建物</dt><dd>物置・納屋</dd><dt>症状</dt><dd>トタンのサビ・穴・雨もり</dd><dt>工事</dt><dd>屋根の張り替え</dd></dl>
+            <dl><dt>建物</dt><dd>スチール物置</dd><dt>症状</dt><dd>トタンのサビ・穴・雨もり</dd><dt>工事</dt><dd>屋根の張り替え</dd></dl>
           </article>
           <article class="case">
             <div class="ba" style="--pos:50%">
-              <img src="assets/cases/carport_before.webp" alt="直す前：カーポートの波板が割れ、一枚が地面に落ちている" width="1200" height="675" loading="lazy" />
-              <img class="ba-after" src="assets/cases/carport_after.webp" alt="直したあと：カーポートの屋根が新しい波板にそろっている" width="1200" height="675" loading="lazy" />
+              <img src="assets/cases/carport_before.webp" alt="直す前：カーポートの屋根パネルが割れて垂れ下がり、破片が地面に落ちている" width="1200" height="675" loading="lazy" />
+              <img class="ba-after" src="assets/cases/carport_after.webp" alt="直したあと：カーポートの屋根が新しいパネルにそろっている" width="1200" height="675" loading="lazy" />
               <span class="ba-tag is-before">直す前</span><span class="ba-tag is-after">直したあと</span>
               <input type="range" min="0" max="100" value="50" aria-label="カーポートの、直す前と直したあとを見比べる" />
               <span class="ba-line"></span>
             </div>
-            <h3>割れて飛んだカーポートの波板</h3>
-            <dl><dt>建物</dt><dd>カーポート</dd><dt>症状</dt><dd>波板の割れ・飛散</dd><dt>工事</dt><dd>波板の張り替え</dd></dl>
+            <h3>台風で割れたカーポートの屋根</h3>
+            <dl><dt>建物</dt><dd>カーポート</dd><dt>症状</dt><dd>屋根パネルの割れ・脱落</dd><dt>工事</dt><dd>屋根パネルの張り替え</dd></dl>
           </article>
         </div>
         <p class="note">※ 模型でつくったイメージです。実際の施工写真は、準備ができしだい掲載します。</p>
@@ -586,27 +625,49 @@
 
     <section class="route" id="price">
       <div class="wrap">
-        <h2>大手に頼んでも、<br />屋根に上がるのは地元の職人です</h2>
-        <p class="lead">ハウスメーカーやリフォーム会社に修理を頼むと、実際の工事は、地元の板金職人が下請けとして行うことがよくあります。職人に直接頼めば、間に入る会社の手数料がかかりません。</p>
-        <div class="compare">
-          <figure class="flow">
-            <figcaption>大手メーカー・リフォーム会社に頼む場合</figcaption>
-            <ol>
+        <h2>大手に頼んでも、屋根に上がるのは、ほとんどが地元の職人です</h2>
+        <p class="lead">ハウスメーカーや大手リフォーム会社の多くは、自社で職人を抱えていません。受けた工事は下請けに回り、実際に屋根に上がるのは、地元の板金職人であることがほとんどです。</p>
+
+        <div class="routes">
+          <div class="lane">
+            <p class="lane-name">大手に頼む場合<small>職人にたどり着くまでに、会社を2つ通ります</small></p>
+            <ol class="rail">
               <li>お客様</li>
-              <li>窓口の会社<small>営業・見積り・現場の管理</small></li>
-              <li>下請けの工事会社</li>
-              <li class="is-craft">地元の職人が工事</li>
+              <li>窓口の会社<small>営業・見積り</small></li>
+              <li><span class="fee">＋手数料</span>下請けの会社<small>現場の管理</small></li>
+              <li class="is-craft"><span class="fee">＋管理費</span>地元の職人<small>実際の工事</small></li>
             </ol>
-            <p>間に入る会社ごとに、手数料や管理費が工事代に上乗せされます。</p>
-          </figure>
-          <figure class="flow is-direct">
-            <figcaption>十亀建築板金に直接頼む場合</figcaption>
-            <ol>
+          </div>
+          <div class="lane is-direct">
+            <p class="lane-name">十亀に直接頼む場合<small>相談した職人が、そのまま工事をします</small></p>
+            <ol class="rail">
               <li>お客様</li>
-              <li class="is-craft">職人が相談・点検・工事<small>話した職人が、そのまま屋根に上がります</small></li>
+              <li class="is-craft">地元の職人<small>相談・点検・工事</small></li>
             </ol>
-            <p>間に入る会社がないので、そのぶん費用を抑えやすくなります。</p>
-          </figure>
+          </div>
+        </div>
+
+        <div class="cost">
+          <h3>同じ職人の工事でも、間に入る会社のぶん高くなります</h3>
+          <p>間に入る会社の手数料や管理費（中間マージン）は、一般に工事代の15〜30%ほどと言われています。職人の工事代が100万円なら、お支払いは115万〜130万円ほどになる計算です。</p>
+          <dl class="bars" aria-label="職人の工事代を100としたときの、お支払いの目安">
+            <div class="bar-row">
+              <dt>大手に頼む場合</dt>
+              <dd class="bar" aria-hidden="true"><span class="work"></span><span class="fee-min"></span><span class="fee-max"></span></dd>
+              <dd class="val">115〜130 <small>万円ほど</small></dd>
+            </div>
+            <div class="bar-row is-direct">
+              <dt>直接頼む場合</dt>
+              <dd class="bar" aria-hidden="true"><span class="work"></span></dd>
+              <dd class="val">100 <small>万円</small></dd>
+            </div>
+          </dl>
+          <ul class="bar-key">
+            <li><i class="k-work"></i>職人の工事代（例：100万円）</li>
+            <li><i class="k-fee"></i>中間マージン 15%</li>
+            <li><i class="k-range"></i>多い場合は30%まで</li>
+          </ul>
+          <p class="fine">※ 中間マージンの割合は、業界で一般的に言われている目安です。会社や工事の内容によって異なり、当社の工事代が必ず安くなることを示すものではありません。正確な金額は、無料のお見積りでお確かめください。</p>
         </div>
       </div>
     </section>
