@@ -56,7 +56,7 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "どんな会社ですか？",
-        "acceptedAnswer": { "@type": "Answer", "text": "愛媛県西条市丹原町で三代続く板金屋です。住宅の屋根・外壁・雨樋の修理から、鶏舎や倉庫の広い屋根まで、地元の職人が直接お受けしています。" } },
+        "acceptedAnswer": { "@type": "Answer", "text": "愛媛県西条市丹原町で三代続く板金屋です。いまの代表は18歳からこの仕事を続けて30年以上になります。住宅の屋根・外壁・雨樋の修理から、鶏舎や倉庫の広い屋根まで、地元の職人が直接お受けしています。" } },
       { "@type": "Question", "name": "見積りや点検にお金はかかりますか？",
         "acceptedAnswer": { "@type": "Answer", "text": "お見積り・ご相談・点検は無料です。見てもらってから、直すかどうかを決めていただけます。" } },
       { "@type": "Question", "name": "直したほうがいいか分からない段階でも相談できますか？",
@@ -593,6 +593,20 @@
       .fab-line { display: flex; align-items: center; justify-content: center; padding: 0 20px env(safe-area-inset-bottom); background: #06C755; color: #fff; font-weight: 700; text-decoration: none; }
       .fab-line[hidden] { display: none; }
     }
+    /* 三代の歩み：本当に順番があるので、線でつなぐ */
+    .lineage { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+    .lineage::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: linear-gradient(90deg, rgba(30,94,66,.25), var(--green)); }
+    .lineage li { position: relative; padding: 30px 24px 0 0; line-height: 1.8; color: var(--ink); }
+    .lineage li::before { content: ""; position: absolute; left: 0; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--green); box-sizing: border-box; }
+    .lineage li.is-now::before { background: var(--green); box-shadow: 0 0 0 5px rgba(30,94,66,.15); }
+    .lineage b { display: block; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.15rem; color: var(--ink); }
+    .lineage li.is-now b { color: var(--green); }
+    @media (max-width: 860px) {
+      .lineage { grid-template-columns: 1fr; gap: 18px; padding-left: 28px; }
+      .lineage::before { left: 7px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; background: linear-gradient(180deg, rgba(30,94,66,.25), var(--green)); }
+      .lineage li { padding: 0; }
+      .lineage li::before { left: -28px; top: 5px; }
+    }
   </style>
 </head>
 <body>
@@ -763,13 +777,18 @@
         <div class="intro">
           <div>
             <h2>西条の板金職人に、<br />直接頼めます</h2>
-            <p class="lead">十亀建築板金工業所は、愛媛県西条市丹原町で三代続く板金屋です。地元の家や鶏舎の屋根を、代々直してきました。電話に出るのも、屋根に上がるのも、地元の職人。家の困りごとを、早く、無理のない費用で解決するお手伝いをします。</p>
+            <p class="lead">十亀建築板金工業所は、愛媛県西条市丹原町で三代続く板金屋です。いまの代表は18歳からこの仕事を続けて30年以上。電話に出るのも、屋根に上がるのも、地元の職人です。家の困りごとを、早く、無理のない費用で解決するお手伝いをします。</p>
           </div>
           <figure>
             <span class="since">丹原町で<b>三代</b>続く板金屋</span>
             <img src="assets/photo/craftsman-roof-tone.jpg" alt="屋根の上で、新しい金属の波板をインパクトドライバーで留めている職人" width="1479" height="1109" loading="lazy" />
           </figure>
         </div>
+        <ol class="lineage" aria-label="三代の歩み">
+          <li><b>初代</b>30歳で独立し、板金屋をはじめる</li>
+          <li><b>二代目</b>15歳でこの道に入り、跡を継ぐ</li>
+          <li class="is-now"><b>三代目（いまの代表）</b>18歳から屋根に上がり、30年以上</li>
+        </ol>
         <div class="points">
           <div>
             <h3>まずは無料で見てもらえる</h3>
@@ -781,7 +800,7 @@
           </div>
           <div>
             <h3>三代続く、地元の板金屋</h3>
-            <p>丹原町で三代にわたって続けてきました。この土地の家のつくりや、台風のあとの傷み方を知っている職人が伺います。</p>
+            <p>代表は18歳から30年以上、地元の屋根を見てきました。この土地の家のつくりや、台風のあとの傷み方を知っている職人が伺います。</p>
           </div>
         </div>
       </div>
@@ -871,7 +890,7 @@
           <div class="chat-log">
           <div class="chat-qa" data-q="6">
             <p class="msg is-me">どんな会社ですか？</p>
-            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">愛媛県西条市丹原町で三代続く板金屋です。住宅の屋根・外壁・雨樋の修理から、鶏舎や倉庫の広い屋根まで、地元の職人が直接お受けしています。</p></div>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">愛媛県西条市丹原町で三代続く板金屋です。いまの代表は18歳からこの仕事を続けて30年以上になります。住宅の屋根・外壁・雨樋の修理から、鶏舎や倉庫の広い屋根まで、地元の職人が直接お受けしています。</p></div>
           </div>
           <div class="chat-qa" data-q="0">
             <p class="msg is-me">見積りや点検にお金はかかりますか？</p>
