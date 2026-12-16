@@ -57,7 +57,9 @@
       { "@type": "Question", "name": "直したほうがいいか分からない段階でも相談できますか？",
         "acceptedAnswer": { "@type": "Answer", "text": "はい。屋根の浮き、外壁の小さなひび、雨樋のあふれなど、気になった段階でお電話ください。早めに見ておくほど、修理は小さく済みます。" } },
       { "@type": "Question", "name": "誰が対応しますか？",
-        "acceptedAnswer": { "@type": "Answer", "text": "西条市丹原町の板金職人が、ご相談から点検、修理まで直接対応します。" } }
+        "acceptedAnswer": { "@type": "Answer", "text": "西条市丹原町の板金職人が、ご相談から点検、修理まで直接対応します。" } },
+      { "@type": "Question", "name": "大手のメーカーやリフォーム会社に頼むのと、何が違いますか？",
+        "acceptedAnswer": { "@type": "Answer", "text": "大手に頼んだ場合も、実際の工事は地元の職人が下請けとして行うことがよくあります。直接頼めば、間に入る会社の手数料や管理費がかからないぶん、費用を抑えやすくなります。また、相談した職人がそのまま工事をするので、話が伝わりやすくなります。" } }
     ]
   }
   </script>
@@ -169,6 +171,24 @@
     .direct h3 { font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.2rem; line-height: 1.5; margin: 0 0 .5em; }
     .direct .points p { margin: 0; line-height: 1.9; }
 
+    /* 頼み方の比較：大手経由と直接。段の数そのものが違いを語る */
+    .route .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 44px; align-items: start; }
+    .flow { margin: 0; padding: 28px 28px 26px; border: 1px solid var(--line); background: #fff; }
+    .flow.is-direct { border: 2px solid var(--green); }
+    .flow figcaption { font-weight: 700; font-size: 1.05rem; margin-bottom: 20px; }
+    .flow.is-direct figcaption { color: var(--green); }
+    .flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+    .flow li { position: relative; padding: 14px 18px; background: var(--steel); font-weight: 700; line-height: 1.5; }
+    .flow li small { display: block; font-weight: 400; font-size: .85rem; color: var(--ink-soft); margin-top: 2px; }
+    .flow li + li::before {   /* 下向きの矢印 */
+      content: ""; position: absolute; left: 28px; top: -21px; width: 9px; height: 9px;
+      border-right: 2px solid var(--ink-soft); border-bottom: 2px solid var(--ink-soft); transform: rotate(45deg);
+    }
+    .flow li.is-craft { background: var(--green); color: #fff; }
+    .flow li.is-craft small { color: #D4E2DA; }
+    .flow p { margin: 20px 0 0; line-height: 1.9; }
+    .flow.is-direct p { font-weight: 700; color: var(--green); }
+
     /* よくある質問 */
     .faq details { border-bottom: 1px solid var(--line); }
     .faq details:first-of-type { border-top: 2px solid var(--ink); }
@@ -221,6 +241,7 @@
       .trouble article { grid-template-columns: 1fr; gap: 18px; }
       .direct .intro { grid-template-columns: 1fr; }
       .direct .points { grid-template-columns: 1fr; }
+      .route .compare { grid-template-columns: 1fr; gap: 20px; }
       .direct .points div { border-left: 0; border-top: 1px solid var(--line); }
       .direct .points div:first-child { border-top: 0; }
       .company th { width: 6em; }
@@ -244,6 +265,7 @@
     <nav class="gnav" aria-label="ページ内の案内">
       <a href="#service">修理内容</a>
       <a href="#about">職人について</a>
+      <a href="#price">直接頼むと</a>
       <a href="#faq">よくある質問</a>
       <a href="#company">会社概要</a>
     </nav>
@@ -320,6 +342,33 @@
       </div>
     </section>
 
+    <section class="route" id="price">
+      <div class="wrap">
+        <h2>大手に頼んでも、<br />屋根に上がるのは地元の職人です</h2>
+        <p class="lead">ハウスメーカーやリフォーム会社に修理を頼むと、実際の工事は、地元の板金職人が下請けとして行うことがよくあります。職人に直接頼めば、間に入る会社の手数料がかかりません。</p>
+        <div class="compare">
+          <figure class="flow">
+            <figcaption>大手メーカー・リフォーム会社に頼む場合</figcaption>
+            <ol>
+              <li>お客様</li>
+              <li>窓口の会社<small>営業・見積り・現場の管理</small></li>
+              <li>下請けの工事会社</li>
+              <li class="is-craft">地元の職人が工事</li>
+            </ol>
+            <p>間に入る会社ごとに、手数料や管理費が工事代に上乗せされます。</p>
+          </figure>
+          <figure class="flow is-direct">
+            <figcaption>十亀建築板金に直接頼む場合</figcaption>
+            <ol>
+              <li>お客様</li>
+              <li class="is-craft">職人が相談・点検・工事<small>話した職人が、そのまま屋根に上がります</small></li>
+            </ol>
+            <p>間に入る会社がないので、そのぶん費用を抑えやすくなります。</p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section class="faq" id="faq">
       <div class="wrap">
         <h2>よくある質問</h2>
@@ -334,6 +383,10 @@
         <details>
           <summary>誰が対応しますか？</summary>
           <p>西条市丹原町の板金職人が、ご相談から点検、修理まで直接対応します。</p>
+        </details>
+        <details>
+          <summary>大手のメーカーやリフォーム会社に頼むのと、何が違いますか？</summary>
+          <p>大手に頼んだ場合も、実際の工事は地元の職人が下請けとして行うことがよくあります。直接頼めば、間に入る会社の手数料や管理費がかからないぶん、費用を抑えやすくなります。また、相談した職人がそのまま工事をするので、話が伝わりやすくなります。</p>
         </details>
       </div>
     </section>
