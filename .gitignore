@@ -1,0 +1,4 @@
+# 制作用の素材（元動画・静止画・スクリプト）は公開しない
+production/
+.DS_Store
+Thumbs.db
