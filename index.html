@@ -318,6 +318,69 @@
       .fab small { font-weight: 400; font-size: .82rem; opacity: .9; }
       footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
     }
+
+    /* =====================================================================
+       境目のないページ：映像のあとは、ページ全体の下に1枚の「流れる背景」
+       （canvas #flow-bg）を敷き、各欄の背景色はすべて透明にする。
+       色の切り替わりは背景の中でゆっくり起きるので、欄と欄の境目が出ない。
+       ===================================================================== */
+    #flow-bg {
+      position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 150; pointer-events: none;
+      /* 映像の上に、本文の上端から先だけ背景を出す。上端は200pxかけてふわっと溶かす */
+      -webkit-mask-image: linear-gradient(to bottom, transparent var(--flow-top, 100vh), #000 calc(var(--flow-top, 100vh) + 220px));
+              mask-image: linear-gradient(to bottom, transparent var(--flow-top, 100vh), #000 calc(var(--flow-top, 100vh) + 220px));
+    }
+    .after { background: transparent; }
+    .after::before {   /* 本文の上端：映像から背景へ、なだらかにつなぐ */
+      content: ""; position: absolute; left: 0; right: 0; top: -220px; height: 220px; pointer-events: none;
+    }
+    .free, .direct, .farm, .small, .call, footer { background: transparent; }
+    .small { border-top: 0; }
+    .site-header { background: rgba(255,255,255,.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border-bottom-color: rgba(28,36,33,.08); }
+
+    /* 濃い色だった欄は、明るい背景の上で読める色に */
+    .free { color: var(--ink); }
+    .free strong { color: var(--green); }
+    .farm { color: var(--ink); }
+    .farm h2 { color: var(--ink); }
+    .farm .lead, .farm-list li { color: var(--ink); }
+    .farm-list { border-top-color: var(--ink); }
+    .farm-list li + li { border-left-color: rgba(28,36,33,.14); }
+    .farm-list b { color: var(--ink); }
+    .farm-fig figcaption { color: var(--ink-soft); }
+    .call { color: var(--ink); }
+    .call h2 { color: var(--ink); }
+    .call p { color: var(--ink-soft); }
+    .call .tel { color: var(--green); border-color: var(--green); background: rgba(255,255,255,.45); }
+    .call .tel:hover { background: var(--green); color: #fff; }
+    .call small { color: var(--ink-soft); }
+    footer { color: var(--ink-soft); }
+    footer b { color: var(--ink); }
+
+    /* 白い箱は「すりガラス」にして、背景の流れを透かす */
+    .direct .points, .flow { background: rgba(255,255,255,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .flow { border-color: rgba(28,36,33,.12); }
+    .flow li { background: rgba(255,255,255,.6); }
+    .flow li.is-craft { background: var(--green); }
+
+    /* ---- 施工のイメージ（ビフォーアフター）：つまみを左右に動かして比べる ---- */
+    .cases .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px; }
+    .case h3 { margin: 16px 0 6px; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.2rem; line-height: 1.5; }
+    .case dl { margin: 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 4px 8px; font-size: .92rem; line-height: 1.7; }
+    .case dt { color: var(--ink-soft); }
+    .case dd { margin: 0; }
+    .ba { position: relative; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; touch-action: pan-y; user-select: none; }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ba .ba-after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+    .ba .ba-line { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); pointer-events: none; }
+    .ba .ba-line::after { content: ""; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+      background-image: linear-gradient(90deg, transparent 9px, var(--ink) 9px 11px, transparent 11px 23px, var(--ink) 23px 25px, transparent 25px); background-size: 34px 12px; background-position: center; background-repeat: no-repeat; }
+    .ba .ba-tag { position: absolute; top: 10px; padding: 3px 9px; font-size: .78rem; font-weight: 700; background: rgba(28,36,33,.72); color: #fff; pointer-events: none; }
+    .ba .ba-tag.is-before { left: 10px; } .ba .ba-tag.is-after { right: 10px; background: var(--green); }
+    .ba input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+    .ba input[type=range]:focus-visible + .ba-line::after { outline: 3px solid #E0A526; outline-offset: 2px; }
+    .cases .note { margin: 20px 0 0; font-size: .88rem; color: var(--ink-soft); }
+    @media (max-width: 860px) { .cases .grid { grid-template-columns: 1fr; gap: 36px; } }
   </style>
 </head>
 <body>
@@ -329,6 +392,7 @@
       <a href="#service">修理内容</a>
       <a href="#farm">鶏舎・倉庫</a>
       <a href="#small">小さな仕事</a>
+      <a href="#cases">施工イメージ</a>
       <a href="#about">職人について</a>
       <a href="#price">直接頼むと</a>
       <a href="#faq">よくある質問</a>
@@ -338,9 +402,10 @@
   </header>
 
   <div id="world"></div>
+  <canvas id="flow-bg" aria-hidden="true"></canvas>
 
   <main class="after">
-    <section class="free metal" aria-label="無料でできること">
+    <section class="free" aria-label="無料でできること">
       <div class="wrap">
         <strong>お見積り・ご相談・点検は、無料です。</strong>
         <p>「これって直したほうがいい？」という段階でも大丈夫です。見てもらってから、直すかどうかを決めてください。</p>
@@ -379,7 +444,7 @@
       </div>
     </section>
 
-    <section class="farm metal" id="farm">
+    <section class="farm" id="farm">
       <div class="wrap">
         <div class="farm-head">
           <h2>鶏舎・畜舎、倉庫の<br />広い屋根と外壁も</h2>
@@ -417,6 +482,49 @@
           <li><b>寸法に合わせた板金部品</b>既製品が合わない場所に合わせて、板金を加工してつくります。</li>
         </ul>
         <p class="note">ここにない仕事も、金属の板で直せそうなものはご相談ください。できないものは、正直にお伝えします。</p>
+      </div>
+    </section>
+
+    <section class="cases" id="cases">
+      <div class="wrap">
+        <h2>直すと、こう変わります</h2>
+        <p class="lead">よくあるご相談を、模型でつくったイメージで紹介します。写真の上のつまみを左右に動かすと、直す前と直したあとを見比べられます。</p>
+        <div class="grid">
+          <article class="case">
+            <div class="ba" style="--pos:50%">
+              <img src="assets/cases/ridge_before.webp" alt="直す前：台風で屋根のてっぺんの棟板金がめくれ、下の木材が見えている" width="1200" height="675" loading="lazy" />
+              <img class="ba-after" src="assets/cases/ridge_after.webp" alt="直したあと：新しい棟板金がまっすぐ取り付けられている" width="1200" height="675" loading="lazy" />
+              <span class="ba-tag is-before">直す前</span><span class="ba-tag is-after">直したあと</span>
+              <input type="range" min="0" max="100" value="50" aria-label="棟板金の、直す前と直したあとを見比べる" />
+              <span class="ba-line"></span>
+            </div>
+            <h3>台風でめくれた棟板金</h3>
+            <dl><dt>建物</dt><dd>住宅（スレート屋根）</dd><dt>症状</dt><dd>棟板金の浮き・釘の抜け</dd><dt>工事</dt><dd>棟板金の交換</dd></dl>
+          </article>
+          <article class="case">
+            <div class="ba" style="--pos:50%">
+              <img src="assets/cases/shed_before.webp" alt="直す前：物置のトタン屋根がサビて、穴があいている" width="1200" height="675" loading="lazy" />
+              <img class="ba-after" src="assets/cases/shed_after.webp" alt="直したあと：物置の屋根が新しい金属の波板に張り替えられている" width="1200" height="675" loading="lazy" />
+              <span class="ba-tag is-before">直す前</span><span class="ba-tag is-after">直したあと</span>
+              <input type="range" min="0" max="100" value="50" aria-label="物置の屋根の、直す前と直したあとを見比べる" />
+              <span class="ba-line"></span>
+            </div>
+            <h3>サビて穴があいた物置の屋根</h3>
+            <dl><dt>建物</dt><dd>物置・納屋</dd><dt>症状</dt><dd>トタンのサビ・穴・雨もり</dd><dt>工事</dt><dd>屋根の張り替え</dd></dl>
+          </article>
+          <article class="case">
+            <div class="ba" style="--pos:50%">
+              <img src="assets/cases/carport_before.webp" alt="直す前：カーポートの波板が割れ、一枚が地面に落ちている" width="1200" height="675" loading="lazy" />
+              <img class="ba-after" src="assets/cases/carport_after.webp" alt="直したあと：カーポートの屋根が新しい波板にそろっている" width="1200" height="675" loading="lazy" />
+              <span class="ba-tag is-before">直す前</span><span class="ba-tag is-after">直したあと</span>
+              <input type="range" min="0" max="100" value="50" aria-label="カーポートの、直す前と直したあとを見比べる" />
+              <span class="ba-line"></span>
+            </div>
+            <h3>割れて飛んだカーポートの波板</h3>
+            <dl><dt>建物</dt><dd>カーポート</dd><dt>症状</dt><dd>波板の割れ・飛散</dd><dt>工事</dt><dd>波板の張り替え</dd></dl>
+          </article>
+        </div>
+        <p class="note">※ 模型でつくったイメージです。実際の施工写真は、準備ができしだい掲載します。</p>
       </div>
     </section>
 
@@ -505,7 +613,7 @@
       </div>
     </section>
 
-    <section class="call metal" id="contact">
+    <section class="call" id="contact">
       <div class="wrap">
         <h2>大事になる前に、お電話ください</h2>
         <p>お見積り・ご相談・点検は無料です。</p>
@@ -533,7 +641,7 @@
 
   <a class="fab" href="tel:08039209275">電話で無料相談 080-3920-9275</a>
 
-  <script src="scroll-world.js?v=4"></script>
+  <script src="scroll-world.js?v=5"></script>
   <script>
     // モデルの家1軒で、屋根 → 外壁 → 雨樋の傷みに寄って、その場で直していく。
     // 映像の順番: intro(全体→屋根) / roof(屋根が直る) / to-wall / wall(外壁が直る) / to-gutter / gutter(雨樋が直る) / home(引いて全体)
@@ -616,6 +724,76 @@
       }
       v.addEventListener('seeked', () => { if (Math.abs(v.currentTime - target) > 0.02) v.currentTime = target; });
       addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    })();
+
+    // ビフォーアフター：つまみ（range）の値を、後の写真の切り抜き位置に反映
+    document.querySelectorAll('.ba').forEach(b => {
+      const r = b.querySelector('input[type=range]');
+      r.addEventListener('input', () => b.style.setProperty('--pos', r.value + '%'));
+    });
+
+    // ---- 流れる背景（WebGL）----
+    // 参考にした考え方：Granim.js（色がゆっくり移り変わる）、Vanta.js / WebGL Fluid（なめらかな流体の模様、
+    // カーソルのまわりがわずかに揺らぐ）。コードはこのページ用に一から書いたもの。
+    (() => {
+      const cv = document.getElementById('flow-bg');
+      const after = document.querySelector('.after');
+      const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const setTop = () => cv.style.setProperty('--flow-top', Math.max(-220, after.getBoundingClientRect().top - 220) + 'px');
+      addEventListener('scroll', setTop, { passive: true }); addEventListener('resize', setTop); setTop();
+      if (!gl) { cv.style.background = 'linear-gradient(160deg,#EEF1EF,#DDE9E2 50%,#E6ECEF)'; return; }
+      const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+      const fs = `precision mediump float;
+        uniform vec2 r; uniform float t; uniform float sc; uniform vec2 m; uniform float ms;
+        float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+        float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+          return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+        float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<5;k++){v+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return v;}
+        void main(){
+          vec2 uv=gl_FragCoord.xy/r; vec2 p=uv*vec2(r.x/r.y,1.)*1.6;
+          // カーソルのまわりに、ゆるい渦
+          vec2 d=uv-m; float g=exp(-dot(d*vec2(r.x/r.y,1.),d*vec2(r.x/r.y,1.))*9.)*ms;
+          p+=vec2(-d.y,d.x)*g*1.4;
+          // 流体のような、ねじれた流れ（domain warp）
+          vec2 q=vec2(fb(p+vec2(0.,t*.07)),fb(p+vec2(5.2,1.3)-t*.05));
+          vec2 w=vec2(fb(p+3.*q+vec2(1.7,9.2)+t*.05),fb(p+3.*q+vec2(8.3,2.8)-t*.04));
+          float f=fb(p+3.5*w);
+          // 色：ページを下るほど、鋼の灰 → 若葉の緑 → 深い緑みの灰 へゆっくり移る（Granimの「状態」の考え方）
+          vec3 a1=vec3(.933,.945,.937), a2=vec3(.855,.910,.878), a3=vec3(.890,.918,.929);
+          vec3 b1=vec3(.835,.894,.859), b2=vec3(.800,.871,.831), b3=vec3(.906,.929,.918);
+          float s=clamp(sc,0.,1.);
+          vec3 c1=mix(a1,b1,s), c2=mix(a2,b2,s), c3=mix(a3,b3,s);
+          vec3 col=mix(c1,c2,smoothstep(.25,.75,f));
+          col=mix(col,c3,smoothstep(.3,.9,length(q)*.9));
+          col+=vec3(.06,.075,.065)*smoothstep(.5,.95,w.x); col-=vec3(.035,.03,.032)*smoothstep(.55,.95,f);   // 光の筋（金属のつや）
+          col+=vec3(.02)*g;
+          gl_FragColor=vec4(col,1.);
+        }`;
+      const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+      const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+      const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const U = k => gl.getUniformLocation(pr, k); const ur = U('r'), ut = U('t'), us = U('sc'), um = U('m'), ums = U('ms');
+      const SCALE = 0.5;   // 半分の解像度で描いて拡大（なめらかな模様なので見た目は変わらず、軽い）
+      const size = () => { cv.width = Math.round(innerWidth * SCALE); cv.height = Math.round(innerHeight * SCALE); gl.viewport(0, 0, cv.width, cv.height); };
+      size(); addEventListener('resize', size);
+      let mx = .5, my = .5, tmx = .5, tmy = .5, mstr = 0, tstr = 0;
+      addEventListener('pointermove', e => { tmx = e.clientX / innerWidth; tmy = 1 - e.clientY / innerHeight; tstr = 1; }, { passive: true });
+      let t0 = performance.now(), last = 0;
+      function frame(now) {
+        if (!document.hidden && after.getBoundingClientRect().top < innerHeight) {
+          mx += (tmx - mx) * .06; my += (tmy - my) * .06; mstr += (tstr - mstr) * .04; tstr *= .985;
+          const ar = after.getBoundingClientRect();
+          const sc = Math.min(1, Math.max(0, -ar.top / Math.max(1, ar.height - innerHeight)));
+          gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, reduce ? 0 : (now - t0) / 1000);
+          gl.uniform1f(us, sc); gl.uniform2f(um, mx, my); gl.uniform1f(ums, reduce ? 0 : mstr);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+        if (!reduce) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      if (reduce) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
     })();
   </script>
 </body>
