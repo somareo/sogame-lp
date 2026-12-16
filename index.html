@@ -381,6 +381,34 @@
     .ba input[type=range]:focus-visible + .ba-line::after { outline: 3px solid #E0A526; outline-offset: 2px; }
     .cases .note { margin: 20px 0 0; font-size: .88rem; color: var(--ink-soft); }
     @media (max-width: 860px) { .cases .grid { grid-template-columns: 1fr; gap: 36px; } }
+
+    /* ---- よくある質問：職人とのチャット ---- */
+    .chat { max-width: 760px; display: flex; flex-direction: column; gap: 14px; }
+    .chat-log { display: flex; flex-direction: column; gap: 14px; }
+    .msg-row { display: flex; align-items: flex-end; gap: 10px; }
+    .msg-row[hidden] { display: none; }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px #fff; }
+    .msg { margin: 0; padding: 12px 16px; line-height: 1.85; max-width: 34em; border-radius: 18px; }
+    .msg.is-pro { background: rgba(255,255,255,.82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom-left-radius: 4px; box-shadow: 0 2px 10px rgba(28,36,33,.06); }
+    .msg.is-me { align-self: flex-end; background: var(--green); color: #fff; border-bottom-right-radius: 4px; }
+    .msg-tel { display: block; margin-top: 8px; font-weight: 700; color: var(--green); }
+    .chat-qa { display: flex; flex-direction: column; gap: 14px; }
+    .chat.js .chat-qa { display: none; }
+    .chat.js .chat-qa.is-shown { display: flex; }
+    .chat-qa.is-shown .msg { animation: msg-in .35s ease-out both; }
+    @keyframes msg-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .dots { display: inline-flex; gap: 5px; padding: 4px 2px; }
+    .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft); animation: dot 1s infinite ease-in-out; }
+    .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+    @keyframes dot { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+    .chips { display: none; flex-wrap: wrap; gap: 10px; margin-top: 24px; max-width: 760px; }
+    .chat.js + .chips { display: flex; }
+    .chat.js + .chips[hidden] { display: none; }
+    .chip { font: inherit; font-size: .95rem; text-align: left; line-height: 1.5; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+      color: var(--green); background: rgba(255,255,255,.7); border: 1.5px solid var(--green); }
+    .chip:hover { background: var(--green); color: #fff; }
+    .chip[disabled] { opacity: .4; cursor: default; background: transparent; color: var(--ink-soft); border-color: var(--line); }
+    @media (prefers-reduced-motion: reduce) { .chat-qa.is-shown .msg, .dots i { animation: none; } }
   </style>
 </head>
 <body>
@@ -586,30 +614,45 @@
     <section class="faq" id="faq">
       <div class="wrap">
         <h2>よくある質問</h2>
-        <details>
-          <summary>見積りや点検にお金はかかりますか？</summary>
-          <p>お見積り・ご相談・点検は無料です。見てもらってから、直すかどうかを決めていただけます。</p>
-        </details>
-        <details>
-          <summary>直したほうがいいか分からない段階でも相談できますか？</summary>
-          <p>はい。屋根の浮き、外壁の小さなひび、雨樋のあふれなど、気になった段階でお電話ください。早めに見ておくほど、修理は小さく済みます。</p>
-        </details>
-        <details>
-          <summary>誰が対応しますか？</summary>
-          <p>西条市丹原町の板金職人が、ご相談から点検、修理まで直接対応します。</p>
-        </details>
-        <details>
-          <summary>鶏舎や倉庫のような、広い建物の屋根も頼めますか？</summary>
-          <p>はい。養鶏場の鶏舎や畜舎、倉庫・作業場など、広い建物の屋根や外壁の張り替え・修理もお受けしています。まずは現地を見て、工事の範囲や進め方をご相談させてください。</p>
-        </details>
-        <details>
-          <summary>物置の屋根や波板のような、小さな仕事でも頼めますか？</summary>
-          <p>はい、お受けしています。物置の屋根、波板の張り替え、棟板金の浮きなど、小さな板金仕事もお気軽にご相談ください。</p>
-        </details>
-        <details>
-          <summary>大手のメーカーやリフォーム会社に頼むのと、何が違いますか？</summary>
-          <p>大手に頼んだ場合も、実際の工事は地元の職人が下請けとして行うことがよくあります。直接頼めば、間に入る会社の手数料や管理費がかからないぶん、費用を抑えやすくなります。また、相談した職人がそのまま工事をするので、話が伝わりやすくなります。</p>
-        </details>
+        <div class="chat" aria-live="polite">
+          <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="十亀建築板金工業所の職人" width="40" height="40" /><p class="msg is-pro">こんにちは、十亀建築板金です。気になることを下から選んでください。</p></div>
+          <div class="chat-log">
+          <div class="chat-qa" data-q="0">
+            <p class="msg is-me">見積りや点検にお金はかかりますか？</p>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">お見積り・ご相談・点検は無料です。見てもらってから、直すかどうかを決めていただけます。</p></div>
+          </div>
+          <div class="chat-qa" data-q="1">
+            <p class="msg is-me">直したほうがいいか分からない段階でも相談できますか？</p>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">はい。屋根の浮き、外壁の小さなひび、雨樋のあふれなど、気になった段階でお電話ください。早めに見ておくほど、修理は小さく済みます。</p></div>
+          </div>
+          <div class="chat-qa" data-q="2">
+            <p class="msg is-me">誰が対応しますか？</p>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">西条市丹原町の板金職人が、ご相談から点検、修理まで直接対応します。</p></div>
+          </div>
+          <div class="chat-qa" data-q="3">
+            <p class="msg is-me">鶏舎や倉庫のような、広い建物の屋根も頼めますか？</p>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">はい。養鶏場の鶏舎や畜舎、倉庫・作業場など、広い建物の屋根や外壁の張り替え・修理もお受けしています。まずは現地を見て、工事の範囲や進め方をご相談させてください。</p></div>
+          </div>
+          <div class="chat-qa" data-q="4">
+            <p class="msg is-me">物置の屋根や波板のような、小さな仕事でも頼めますか？</p>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">はい、お受けしています。物置の屋根、波板の張り替え、棟板金の浮きなど、小さな板金仕事もお気軽にご相談ください。</p></div>
+          </div>
+          <div class="chat-qa" data-q="5">
+            <p class="msg is-me">大手のメーカーやリフォーム会社に頼むのと、何が違いますか？</p>
+            <div class="msg-row"><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">大手に頼んだ場合も、実際の工事は地元の職人が下請けとして行うことがよくあります。直接頼めば、間に入る会社の手数料や管理費がかからないぶん、費用を抑えやすくなります。また、相談した職人がそのまま工事をするので、話が伝わりやすくなります。</p></div>
+          </div>
+          </div>
+          <div class="msg-row typing" hidden><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro"><span class="dots" aria-label="入力中"><i></i><i></i><i></i></span></p></div>
+          <div class="msg-row chat-end" hidden><img class="avatar" src="assets/photo/avatar.jpg" alt="" width="40" height="40" /><p class="msg is-pro">ほかにも気になることがあれば、お電話でそのまま聞いてください。<a class="msg-tel" href="tel:08039209275">080-3920-9275 に電話する</a></p></div>
+        </div>
+        <div class="chips" aria-label="質問を選ぶ">
+            <button type="button" class="chip" data-q="0">見積りや点検にお金はかかりますか？</button>
+            <button type="button" class="chip" data-q="1">直したほうがいいか分からない段階でも相談できますか？</button>
+            <button type="button" class="chip" data-q="2">誰が対応しますか？</button>
+            <button type="button" class="chip" data-q="3">鶏舎や倉庫のような、広い建物の屋根も頼めますか？</button>
+            <button type="button" class="chip" data-q="4">物置の屋根や波板のような、小さな仕事でも頼めますか？</button>
+            <button type="button" class="chip" data-q="5">大手のメーカーやリフォーム会社に頼むのと、何が違いますか？</button>
+        </div>
       </div>
     </section>
 
@@ -794,6 +837,27 @@
       }
       requestAnimationFrame(frame);
       if (reduce) addEventListener('scroll', () => requestAnimationFrame(frame), { passive: true });
+    })();
+
+    // よくある質問のチャット：質問を押すと、自分の吹き出し → 入力中 → 職人の答え の順に出す
+    (() => {
+      const chat = document.querySelector('.chat'); if (!chat) return;
+      chat.classList.add('js');   // JSが動かないときは、全部の質問と答えをそのまま表示
+      const log = chat.querySelector('.chat-log'), typing = chat.querySelector('.typing'), end = chat.querySelector('.chat-end');
+      const chips = [...document.querySelectorAll('.chip')];
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let busy = false;
+      chips.forEach(c => c.addEventListener('click', () => {
+        if (busy) return; busy = true; c.disabled = true;
+        const qa = log.querySelector(`.chat-qa[data-q="${c.dataset.q}"]`);
+        const me = qa.querySelector('.is-me'), pro = qa.querySelector('.msg-row');
+        log.appendChild(qa); qa.classList.add('is-shown'); pro.hidden = true;
+        typing.hidden = false; log.after(typing);
+        setTimeout(() => {
+          typing.hidden = true; pro.hidden = false; busy = false;
+          if (chips.every(x => x.disabled)) { end.hidden = false; chat.appendChild(end); document.querySelector(".chips").hidden = true; }
+        }, reduce ? 0 : 900);
+      }));
     })();
   </script>
 </body>
