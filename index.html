@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>西条市の屋根修理・雨漏り・外壁・雨樋｜見積り無料の十亀建築板金工業所（愛媛県）</title>
   <meta name="description" content="愛媛県西条市丹原町の板金屋、十亀建築板金工業所。屋根のはがれ、雨漏り、外壁のひび割れ、雨樋の破損を地元の職人が直接修理します。お見積り・ご相談・点検は無料。TEL 080-3920-9275" />
-  <meta name="theme-color" content="#1F7A4D" />
+  <meta name="theme-color" content="#1E5E42" />
   <!-- ドメインが決まったら、次の2行の https://example.com を本番URLに置き換えてコメントを外す
   <link rel="canonical" href="https://example.com/" />
   <meta property="og:url" content="https://example.com/" />
@@ -64,162 +64,231 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Old+Mincho:wght@700;900&display=swap" rel="stylesheet" />
   <style>
+    /*
+      方針：地元の板金屋の「ちゃんとした会社のホームページ」。
+      ・見出しは明朝（職人・老舗の落ち着き）、本文はUDゴシック（年配の方にも読みやすい）
+      ・色は深い常緑の1色だけ。丸いピル形・グラデーション・装飾の点は使わない
+      ・いちばん目立たせるのは電話番号
+    */
     :root, .sw-root {
-      --sw-bg: #E6EEF3;          /* 西条の朝の空。場面画像の背景色と揃える */
-      --sw-ink: #15283C;         /* 紺 */
-      --sw-ink-soft: #52657A;
-      --sw-accent: #1F7A4D;      /* 信頼の緑 */
-      --sw-font-display: "M PLUS Rounded 1c", sans-serif;
-      --sw-font-body: "Zen Kaku Gothic New", sans-serif;
-      --yellow: #F2B31B;
-      --line: #CCD6DE;
+      --green: #1E5E42;          /* 常緑。ボタン・リンク・帯 */
+      --green-deep: #163F2D;     /* 電話ブロック・フッター */
+      --ink: #1C2421;            /* 文字 */
+      --ink-soft: #55615C;       /* 補足の文字 */
+      --steel: #EEF1EF;          /* ガルバリウムのような薄い鋼色。面の切り替え */
+      --line: #D3DAD6;
+      --sw-bg: #EEF1EF;
+      --sw-ink: var(--ink);
+      --sw-ink-soft: var(--ink-soft);
+      --sw-accent: var(--green);
+      --sw-font-display: "Zen Old Mincho", serif;
+      --sw-font-body: "BIZ UDPGothic", sans-serif;
+      --header-h: 72px;
     }
-    body { font-family: var(--sw-font-body); color: var(--sw-ink); }
+    html { scroll-padding-top: var(--header-h); }
+    body { margin: 0; font-family: var(--sw-font-body); color: var(--ink); font-size: 16px; -webkit-font-smoothing: antialiased; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    h1, h2, h3 { word-break: auto-phrase; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #E0A526; outline-offset: 3px; }
 
-    /* 場面コピーの日本語調整（エンジン既定の上書き） */
-    .sw-copy__num { font-family: var(--sw-font-display); font-weight: 500; letter-spacing: .06em; }
-    .sw-copy__eyebrow { letter-spacing: .08em; font-size: .9rem; }
-    .sw-copy__title { font-weight: 800; line-height: 1.22; letter-spacing: .01em; font-size: clamp(1.9rem, 3.8vw, 3.1rem); }
-    .sw-copy__body { line-height: 1.85; max-width: 26em; }
-    .sw-btn--primary { background: var(--sw-accent); }
-    .sw-topcta { background: var(--sw-accent); font-family: var(--sw-font-display); font-weight: 800; }
-    .sw-brand__name { font-weight: 800; }
-    .sw-hint { letter-spacing: .2em; }
-    /* 実写の映像に浮遊する丸い粒は作り物っぽいので出さない */
-    .sw-particles { display: none; }
-    /* 上部の場面メニュー：写真の上でも読めるよう、背景を濃く・文字を太く */
-    .sw-nav { background: rgba(255, 255, 255, .88); }
-    .sw-nav__item { color: var(--sw-ink); font-weight: 700; font-size: .88rem; }
-    .sw-copy__body { color: var(--sw-ink); }
-    .sw-copy__title, .after h2, .after h3 { word-break: auto-phrase; }
-
-    /* ---- ワールドの後に続く通常ページ。固定レイヤーの上を覆って流れてくる ---- */
-    .after { position: relative; z-index: 200; background: #fff; }
-    .after section { padding: clamp(64px, 10vw, 120px) clamp(20px, 6vw, 80px); }
-    .wrap { max-width: 1040px; margin: 0 auto; }
-    .after h2 {
-      font-family: var(--sw-font-display); font-weight: 800;
-      font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.35; margin: 0 0 .8em;
+    /* ---------- ヘッダー：白い帯。左に屋号、右に電話 ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 400; height: var(--header-h);
+      display: flex; align-items: center; gap: 32px; padding: 0 clamp(16px, 4vw, 48px);
+      background: #fff; border-bottom: 1px solid var(--line);
     }
-    .lead { font-size: 1.08rem; line-height: 2; max-width: 40em; margin: 0; }
+    .logo { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); line-height: 1.2; }
+    .logo small { font-size: .74rem; color: var(--ink-soft); }
+    .logo span { font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.35rem; letter-spacing: .04em; }
+    .gnav { display: flex; gap: 28px; margin-left: auto; }
+    .gnav a { color: var(--ink); text-decoration: none; font-size: .95rem; padding: 6px 0; border-bottom: 2px solid transparent; }
+    .gnav a:hover { border-bottom-color: var(--green); }
+    .head-tel { display: flex; flex-direction: column; align-items: flex-end; text-decoration: none; color: var(--green); line-height: 1.15; }
+    .head-tel small { font-size: .74rem; color: var(--ink-soft); }
+    .head-tel span { font-weight: 700; font-size: 1.45rem; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 
-    /* 3つの無料：チラシの「●お見積り無料」を、太い緑の帯で */
-    .free { background: var(--sw-accent); color: #fff; }
-    .free ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: center; }
-    .free li { font-family: var(--sw-font-display); font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.1rem); }
-    .free li::before { content: "●"; color: var(--yellow); margin-right: .25em; }
-    .free p { text-align: center; margin: 1.2em 0 0; font-size: 1.05rem; line-height: 1.8; }
+    /* ---------- 3Dスクロール部分の調整（エンジン既定の上書き） ---------- */
+    .sw-topbar, .sw-route, .sw-sky__grad, .sw-sky__glow, .sw-particles, .sw-copylayer::before,
+    .sw-copy__num, .sw-copy__eyebrow, .sw-copy__tags { display: none; }
+    .sw-scrollbar { top: var(--header-h); height: 3px; background: transparent; }
+    .sw-stage { top: var(--header-h); }
+    /* 映像の上の文章は、白い板にのせる */
+    .sw-copy {
+      top: auto; bottom: 48px; width: min(42vw, 500px);
+      background: #fff; padding: 30px 34px 32px; border-top: 4px solid var(--green);
+      box-shadow: 0 12px 32px rgba(28, 36, 33, .14);
+    }
+    .sw-copy__title {
+      margin: 0; font-family: "Zen Old Mincho", serif; font-weight: 900; color: var(--ink);
+      font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.4; letter-spacing: .02em; text-shadow: none;
+    }
+    .sw-copy__body { margin-top: 14px; max-width: none; font-size: 1rem; line-height: 1.9; color: var(--ink); text-shadow: none; }
+    .sw-copy__cta { margin-top: 22px; }
+    .sw-btn { border-radius: 4px; font-weight: 700; }
+    .sw-btn--primary { background: var(--green); }
+    .sw-btn--ghost { border-color: var(--line); }
+    .sw-hint { bottom: 24px; left: auto; right: 40px; transform: none; letter-spacing: .1em; color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+    .sw-hint i { border-color: rgba(255,255,255,.8); }
 
-    /* 困りごと → 対応。左に症状、右に何が起きるか */
-    .trouble dl { margin: 0; border-top: 3px solid var(--sw-ink); }
-    .trouble .row { display: grid; grid-template-columns: minmax(10em, 15em) 1fr; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .trouble dt { font-family: var(--sw-font-display); font-weight: 800; font-size: 1.3rem; }
-    .trouble dt small { display: block; font-size: .85rem; font-weight: 500; color: var(--sw-accent); margin-bottom: 2px; }
-    .trouble dd { margin: 0; line-height: 1.9; }
+    /* ---------- 映像のあとの本文 ---------- */
+    .after { position: relative; z-index: 200; background: #fff; }
+    .after section { padding: clamp(64px, 9vw, 112px) clamp(20px, 6vw, 80px); }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .after h2 {
+      font-family: "Zen Old Mincho", serif; font-weight: 900;
+      font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.45; letter-spacing: .02em; margin: 0 0 .9em;
+    }
+    .lead { font-size: 1.06rem; line-height: 2; max-width: 36em; margin: 0; }
 
-    /* 直接頼めること：3つの理由を横並び。番号は付けない（順序ではないため） */
-    .direct { background: var(--sw-bg); }
-    .direct .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 40px; }
-    .direct h3 { font-family: var(--sw-font-display); font-weight: 800; font-size: 1.2rem; margin: 0 0 .5em; padding-top: 14px; border-top: 4px solid var(--sw-accent); }
-    .direct p { margin: 0; line-height: 1.9; }
-    /* 本物の職人写真：AI映像のあとに「実際の人」を見せる */
-    .direct .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    /* 無料の案内：一文で言い切る */
+    .free { background: var(--green); color: #fff; }
+    .after .free { padding-top: clamp(44px, 6vw, 64px); padding-bottom: clamp(44px, 6vw, 64px); }
+    .free .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 48px; }
+    .free strong { font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: .03em; line-height: 1.4; }
+    .free p { margin: 0; line-height: 1.9; max-width: 30em; }
+
+    /* 症状：写真＋説明 */
+    .trouble .list { display: grid; gap: 0; border-top: 2px solid var(--ink); }
+    .trouble article { display: grid; grid-template-columns: 300px 1fr; gap: 36px; padding: 32px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .trouble img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+    .trouble h3 { margin: 0 0 .5em; font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.4rem; line-height: 1.5; }
+    .trouble h3 small { display: block; font-family: var(--sw-font-body); font-weight: 700; font-size: .9rem; color: var(--green); margin-bottom: 4px; }
+    .trouble p { margin: 0; line-height: 1.95; }
+    .trouble p + p { margin-top: .6em; color: var(--ink-soft); }
+
+    /* 職人について */
+    .direct { background: var(--steel); }
+    .direct .intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
     .direct figure { margin: 0; }
-    .direct figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+    .direct figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .direct .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; background: #fff; }
+    .direct .points div { padding: 28px 28px 30px; border-left: 1px solid var(--line); }
+    .direct .points div:first-child { border-left: 0; }
+    .direct h3 { font-family: "Zen Old Mincho", serif; font-weight: 900; font-size: 1.2rem; line-height: 1.5; margin: 0 0 .5em; }
+    .direct .points p { margin: 0; line-height: 1.9; }
 
     /* よくある質問 */
     .faq details { border-bottom: 1px solid var(--line); }
-    .faq details:first-of-type { border-top: 3px solid var(--sw-ink); }
-    .faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; position: relative; font-weight: 700; font-size: 1.1rem; }
+    .faq details:first-of-type { border-top: 2px solid var(--ink); }
+    .faq summary { cursor: pointer; list-style: none; padding: 22px 44px 22px 0; position: relative; font-weight: 700; font-size: 1.08rem; line-height: 1.6; }
     .faq summary::-webkit-details-marker { display: none; }
-    .faq summary::after { content: "＋"; position: absolute; right: 4px; top: 20px; color: var(--sw-accent); font-weight: 800; }
-    .faq details[open] summary::after { content: "－"; }
-    .faq details p { margin: 0 0 22px; line-height: 1.9; }
+    .faq summary::after { content: ""; position: absolute; right: 8px; top: 30px; width: 10px; height: 10px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(-135deg); top: 34px; }
+    .faq details p { margin: 0 0 24px; line-height: 1.95; max-width: 40em; }
 
-    /* 電話ブロック：このページで一番大きい文字は電話番号 */
-    .call { background: var(--sw-ink); color: #fff; text-align: center; }
-    .call p { margin: 0 0 .4em; font-size: 1.05rem; }
+    /* 電話：このページでいちばん大きい文字 */
+    .call { background: var(--green-deep); color: #fff; }
+    .call .wrap { text-align: center; }
+    .call h2 { color: #fff; margin-bottom: .5em; }
+    .call p { margin: 0 0 1.4em; line-height: 1.9; color: #D4E2DA; }
     .call .tel {
-      display: inline-block; font-family: var(--sw-font-display); font-weight: 800;
-      font-size: clamp(2.2rem, 7vw, 4.6rem); letter-spacing: .02em; color: #fff; text-decoration: none;
-      border-bottom: 6px solid var(--sw-accent); line-height: 1.25;
+      display: inline-block; color: #fff; text-decoration: none; font-weight: 700;
+      font-size: clamp(2.4rem, 7.5vw, 4.8rem); letter-spacing: .02em; line-height: 1.2; font-variant-numeric: tabular-nums;
+      padding: 10px 28px; border: 2px solid rgba(255,255,255,.55);
     }
-    .call .tel:hover { color: var(--yellow); }
-    .call small { display: block; margin-top: 1.2em; color: #B8C6D3; }
+    .call .tel:hover { background: #fff; color: var(--green-deep); }
+    .call small { display: block; margin-top: 1.4em; color: #A9C2B5; font-size: .92rem; }
 
     /* 会社概要 */
-    .company table { width: 100%; border-collapse: collapse; }
-    .company th, .company td { text-align: left; padding: 18px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.8; }
-    .company th { width: 9em; font-weight: 700; color: var(--sw-ink-soft); white-space: nowrap; }
-    .company a { color: var(--sw-ink); text-underline-offset: 3px; }
+    .company table { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+    .company th, .company td { text-align: left; padding: 18px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.85; }
+    .company th { width: 9em; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+    .company a { color: var(--green); text-underline-offset: 3px; }
 
-    footer { background: #0F1E2E; color: #A9B8C6; text-align: center; padding: 28px 20px calc(28px + env(safe-area-inset-bottom)); font-size: .85rem; line-height: 1.8; }
+    footer { background: var(--ink); color: #A7B3AD; padding: 36px 20px calc(36px + env(safe-area-inset-bottom)); font-size: .85rem; line-height: 1.9; text-align: center; }
+    footer b { display: block; color: #fff; font-family: "Zen Old Mincho", serif; font-size: 1.1rem; font-weight: 900; margin-bottom: 4px; }
 
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
-
-    /* スマホ：画面下に常に電話ボタン */
+    /* スマホの下に固定する電話ボタン */
     .fab { display: none; }
+
+    @media (max-width: 960px) {
+      .gnav { display: none; }
+      .head-tel { margin-left: auto; }
+    }
     @media (max-width: 860px) {
-      .trouble .row { grid-template-columns: 1fr; }
-      .direct .grid { grid-template-columns: 1fr; gap: 24px; }
-      .direct .intro { grid-template-columns: 1fr; gap: 28px; }
+      :root { --header-h: 60px; }
+      .logo span { font-size: 1.12rem; }
+      .logo small { font-size: .68rem; }
+
+      .head-tel { display: none; }
+      .logo span { white-space: nowrap; }
+      .sw-hint { display: none; }
+      .sw-copy { left: 12px; right: 12px; width: auto; padding: 20px 20px 22px; bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .sw-copy__title { font-size: 1.45rem; }
+      .sw-copy__body { font-size: .94rem; line-height: 1.8; }
+      .trouble article { grid-template-columns: 1fr; gap: 18px; }
+      .direct .intro { grid-template-columns: 1fr; }
+      .direct .points { grid-template-columns: 1fr; }
+      .direct .points div { border-left: 0; border-top: 1px solid var(--line); }
+      .direct .points div:first-child { border-top: 0; }
       .company th { width: 6em; }
       .fab {
-        display: flex; align-items: center; justify-content: center;
-        position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 300;
-        background: var(--sw-accent); color: #fff; text-decoration: none; border-radius: 14px; padding: 14px;
-        font-family: var(--sw-font-display); font-weight: 800; font-size: 1.1rem;
-        box-shadow: 0 8px 24px rgba(21, 40, 60, .25);
+        display: flex; align-items: center; justify-content: center; gap: .6em;
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 450;
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+        background: var(--green); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.08rem;
+        border-top: 1px solid rgba(255,255,255,.2);
       }
-      footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-      .sw-topcta, .sw-hint, .sw-route { display: none; }
-      /* 写真の上でも屋号が読めるように白い下地を敷く */
-      .sw-brand { background: rgba(255, 255, 255, .9); padding: 6px 12px 6px 8px; border-radius: 999px; box-shadow: 0 2px 10px rgba(21, 40, 60, .12); }
-      .sw-copy { bottom: calc(84px + env(safe-area-inset-bottom)); }
+      .fab small { font-weight: 400; font-size: .82rem; opacity: .9; }
+      footer { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
     }
   </style>
 </head>
 <body>
-  <!-- 見出し（検索エンジン・読み上げ用）。画面では最初の場面のコピーとして表示される -->
   <h1 class="sr-only" id="top">愛媛県西条市の屋根修理・雨漏り・外壁・雨樋の修理｜十亀建築板金工業所</h1>
+
+  <header class="site-header">
+    <a class="logo" href="#top"><small>愛媛県西条市の板金屋</small><span>十亀建築板金工業所</span></a>
+    <nav class="gnav" aria-label="ページ内の案内">
+      <a href="#service">修理内容</a>
+      <a href="#about">職人について</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#company">会社概要</a>
+    </nav>
+    <a class="head-tel" href="tel:08039209275"><small>お見積り・点検は無料</small><span>080-3920-9275</span></a>
+  </header>
+
   <div id="world"></div>
 
   <main class="after">
     <section class="free" aria-label="無料でできること">
       <div class="wrap">
-        <ul>
-          <li>お見積り無料</li>
-          <li>ご相談無料</li>
-          <li>点検無料</li>
-        </ul>
-        <p>「これって直したほうがいい？」という段階でも大丈夫です。<br />見てもらってから、直すかどうかを決めてください。</p>
+        <strong>お見積り・ご相談・点検は、無料です。</strong>
+        <p>「これって直したほうがいい？」という段階でも大丈夫です。見てもらってから、直すかどうかを決めてください。</p>
       </div>
     </section>
 
     <section class="trouble" id="service">
       <div class="wrap">
-        <h2>屋根・外壁・雨樋、こんな症状はありませんか</h2>
-        <dl>
-          <div class="row">
-            <dt><small>屋根修理</small>はがれ・ズレ・浮き</dt>
-            <dd>強風や台風のあと、屋根材がめくれたり浮いたりしていませんか。そのままにすると雨漏りの入口になります。</dd>
-          </div>
-          <div class="row">
-            <dt><small>雨漏り修理</small>天井や壁のシミ</dt>
-            <dd>集中豪雨や台風が毎年のように起きる今、雨漏りは腐食やサビの原因となり、住宅に大きなダメージを与えます。原因の場所を探すところからお手伝いします。</dd>
-          </div>
-          <div class="row">
-            <dt><small>外壁修理</small>ひび割れ</dt>
-            <dd>ひびから入った雨水は、壁の中の腐食やサビにつながります。小さいひびのうちに見ておくと安心です。</dd>
-          </div>
-          <div class="row">
-            <dt><small>雨樋修理</small>割れ・外れ・あふれ</dt>
-            <dd>雨樋が壊れると、雨水が外壁や基礎を伝って流れます。あふれる、外れている、と気づいたらご連絡ください。</dd>
-          </div>
-        </dl>
+        <h2>屋根・外壁・雨樋、<br />こんな症状はありませんか</h2>
+        <div class="list">
+          <article>
+            <img src="assets/roof.webp" alt="強風で金属屋根の一部がめくれ、下地が見えている屋根" width="1280" height="720" loading="lazy" />
+            <div>
+              <h3><small>屋根修理・雨漏り修理</small>はがれ・ズレ・浮き、天井のシミ</h3>
+              <p>強風や台風のあと、屋根材がめくれたり浮いたりしていませんか。すき間から入った雨水は下地の木材を傷め、天井のシミや雨漏りになります。</p>
+              <p>雨漏りは、原因の場所を探すところからお手伝いします。</p>
+            </div>
+          </article>
+          <article>
+            <img src="assets/wall.webp" alt="金属の外壁に、縦に長いひび割れとサビが出ている様子" width="1280" height="720" loading="lazy" />
+            <div>
+              <h3><small>外壁修理</small>ひび割れ・サビ</h3>
+              <p>ひびから入った雨水は、壁の中の腐食やサビにつながります。表面は小さなひびでも、中で傷みが進んでいることがあります。</p>
+              <p>小さいひびのうちに見ておくと安心です。</p>
+            </div>
+          </article>
+          <article>
+            <img src="assets/gutter.webp" alt="軒先の雨樋が割れて外れ、垂れ下がっている様子" width="1280" height="720" loading="lazy" />
+            <div>
+              <h3><small>雨樋修理</small>割れ・外れ・あふれ</h3>
+              <p>雨樋が壊れると、雨水が外壁や基礎を伝って流れ、汚れやひび、土台まわりの傷みの原因になります。</p>
+              <p>あふれる、外れている、と気づいたらご連絡ください。</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -227,14 +296,14 @@
       <div class="wrap">
         <div class="intro">
           <div>
-            <h2>西条の板金職人に、直接頼めます</h2>
+            <h2>西条の板金職人に、<br />直接頼めます</h2>
             <p class="lead">十亀建築板金工業所は、愛媛県西条市丹原町の板金屋です。電話に出るのも、屋根に上がるのも、地元の職人。家の困りごとを、早く、無理のない費用で解決するお手伝いをします。</p>
           </div>
           <figure>
-            <img src="assets/photo/craftsman-roof.jpg" alt="屋根の上で、新しい金属の波板をインパクトドライバーで留めている職人" width="1479" height="1109" loading="lazy">
+            <img src="assets/photo/craftsman-roof.jpg" alt="屋根の上で、新しい金属の波板をインパクトドライバーで留めている職人" width="1479" height="1109" loading="lazy" />
           </figure>
         </div>
-        <div class="grid">
+        <div class="points">
           <div>
             <h3>まずは無料で見てもらえる</h3>
             <p>お見積り・ご相談・点検は無料。状態を見てから、直すかどうかを決められます。</p>
@@ -271,7 +340,8 @@
 
     <section class="call" id="contact">
       <div class="wrap">
-        <p>大事になる前に、お早めの対処を。お気軽にお電話ください。</p>
+        <h2>大事になる前に、お電話ください</h2>
+        <p>お見積り・ご相談・点検は無料です。</p>
         <a class="tel" href="tel:08039209275">080-3920-9275</a>
         <small>十亀建築板金工業所　代表 十亀 文一</small>
       </div>
@@ -291,73 +361,60 @@
       </div>
     </section>
 
-    <footer>愛媛県西条市の屋根修理・雨漏り・外壁・雨樋<br />&copy; 十亀建築板金工業所</footer>
+    <footer><b>十亀建築板金工業所</b>愛媛県西条市丹原町願連寺102-2　TEL 080-3920-9275<br />&copy; 十亀建築板金工業所</footer>
   </main>
 
   <a class="fab" href="tel:08039209275">電話で無料相談 080-3920-9275</a>
 
-  <script src="scroll-world.js?v=2"></script>
+  <script src="scroll-world.js?v=3"></script>
   <script>
     // モデルの家1軒で、屋根 → 外壁 → 雨樋の傷みに寄って、その場で直していく。
-    // 動画ができたものだけ READY に名前を足す（足していない場面は静止画のまま表示）。
     // 映像の順番: intro(全体→屋根) / roof(屋根が直る) / to-wall / wall(外壁が直る) / to-gutter / gutter(雨樋が直る) / home(引いて全体)
-    const READY = new Set(['intro', 'roof', 'to-wall', 'wall', 'to-gutter', 'gutter', 'home']);
     const still = id => `assets/${id}.webp`;
-    const clip = id => READY.has(id) ? `assets/vid/${id}.mp4` : undefined;
-    const clipM = id => READY.has(id) ? `assets/vid/${id}-m.mp4` : undefined;
+    const clip = id => `assets/vid/${id}.mp4`;
+    const clipM = id => `assets/vid/${id}-m.mp4`;
 
     mountScrollWorld(document.getElementById('world'), {
-      brand: { name: '十亀建築板金工業所', href: '#top' },
-      cta: { label: '080-3920-9275', href: 'tel:08039209275' },
+      nav: false,          // ヘッダーは自前（.site-header）
       hint: 'スクロール',
+      atmosphere: false,
       diveScroll: 1.3,
       crossfade: 0.08,
       sections: [
         {
           id: 'intro', label: 'はじめに', still: still('intro'), clip: clip('intro'), clipMobile: clipM('intro'),
-          accent: '#1F7A4D', scroll: 1.6, linger: 0.4,
-          eyebrow: '愛媛県西条市の板金屋',
-          title: '屋根・外壁・雨樋でお困りの方へ',
-          body: '集中豪雨や台風が毎年のように起きる今、十亀建築板金が素早く対応します。',
-          tags: ['お見積り無料', 'ご相談無料', '点検無料'],
+          accent: '#1E5E42', scroll: 1.6, linger: 0.4,
+          title: '屋根・外壁・雨樋のことなら、西条の板金屋へ',
+          body: '集中豪雨や台風が毎年のように起きる今、傷んだところを地元の職人が素早く直します。お見積り・点検は無料です。',
         },
         {
           id: 'roof', label: '屋根', still: still('roof'), clip: clip('roof'), clipMobile: clipM('roof'),
-          accent: '#1F7A4D', scroll: 1.5, linger: 0.35,
-          eyebrow: '屋根のはがれ',
+          accent: '#1E5E42', scroll: 1.5, linger: 0.35,
           title: 'めくれた屋根は、雨漏りの入口',
-          body: '放っておくと、すき間から入った雨水が下地の木材を腐らせ、天井のシミや雨漏りにつながります。次の台風で、はがれが広がることも。小さいうちなら、部分的な修理で済むことがあります。',
-          tags: ['はがれ', 'ズレ', '浮き'],
+          body: '放っておくと、すき間から入った雨水が下地の木材を腐らせ、天井のシミや雨漏りにつながります。小さいうちなら、部分的な修理で済むことがあります。',
         },
         {
           id: 'wall', label: '外壁', still: still('wall'), clip: clip('wall'), clipMobile: clipM('wall'),
-          accent: '#2E8B57', scroll: 1.5, linger: 0.35,
-          eyebrow: '外壁のひび割れ',
+          accent: '#1E5E42', scroll: 1.5, linger: 0.35,
           title: 'ひびから、家は傷みはじめる',
           body: '放っておくと、ひびから入った雨水が壁の中の下地を傷め、サビやカビが広がります。表面は小さなひびでも、中では傷みが進んでいることがあります。',
-          tags: ['ひび割れ', 'サビ'],
         },
         {
           id: 'gutter', label: '雨樋', still: still('gutter'), clip: clip('gutter'), clipMobile: clipM('gutter'),
-          accent: '#1F7A4D', scroll: 1.5, linger: 0.35,
-          eyebrow: '雨樋の破損',
+          accent: '#1E5E42', scroll: 1.5, linger: 0.35,
           title: '雨樋が壊れると、雨は壁を伝う',
-          body: '放っておくと、あふれた雨水が外壁を伝って汚れやひびの原因になり、家の土台まわりまで傷めます。割れた、外れた、あふれると気づいたら早めにご相談を。',
-          tags: ['割れ', '外れ', 'あふれ'],
+          body: '放っておくと、あふれた雨水が外壁を伝って汚れやひびの原因になり、家の土台まわりまで傷めます。',
         },
         {
           id: 'home', label: 'ご相談', still: still('home'), clip: clip('home'), clipMobile: clipM('home'),
-          accent: '#1F7A4D', scroll: 1.6, linger: 0.3,
-          eyebrow: '大事になる前に',
+          accent: '#1E5E42', scroll: 1.6, linger: 0.3,
           title: '家と家族を、一緒に守りましょう',
           body: 'お見積り・ご相談・点検は無料です。お気軽にお電話ください。',
-          tags: [],
           cta: { primary: { label: '電話する 080-3920-9275', href: 'tel:08039209275' },
-                 secondary: { label: '会社概要を見る', href: '#company' } },
+                 secondary: { label: '修理内容を見る', href: '#service' } },
         },
       ],
       // 場面のあいだの移動映像。どれも前の映像の最後のコマから始まるので、つなぎ目は出ない。
-      // intro→roof と gutter→home は、前の映像がそのまま次の場面に着くので移動映像なし。
       connectors: [null, clip('to-wall'), clip('to-gutter'), null],
       connectorsMobile: [null, clipM('to-wall'), clipM('to-gutter'), null],
     });
