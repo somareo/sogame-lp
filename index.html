@@ -98,6 +98,8 @@
       --header-h: 72px;
     }
     html { scroll-padding-top: var(--header-h); }
+    /* エンジン既定の overflow-x:hidden だと sticky（動画の固定）が効かないので clip にする */
+    html, body { overflow-x: clip; }
     body { margin: 0; font-family: var(--sw-font-body); color: var(--ink); font-size: 16px; -webkit-font-smoothing: antialiased; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     h1, h2, h3 { word-break: auto-phrase; }
@@ -184,7 +186,14 @@
     .farm .farm-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: end; }
     .farm h2 { color: #fff; margin-bottom: 0; }
     .farm .lead { color: #D9E2DD; }
-    .farm-fig { margin: 44px 0 0; }
+    /* 動画を画面に止めたまま、スクロールした分だけ再生する。
+       .farm-pin の高さ ＝ 止まっている間にスクロールする量 */
+    .farm-pin { height: 240vh; margin-top: 24px; }
+    .farm-stick {
+      position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .farm-fig { margin: 0; width: min(100%, calc((100vh - var(--header-h) - 70px) * 16 / 9)); }
     .farm-fig img, .farm-fig video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #3a4540; }
     .farm-fig figcaption { margin-top: 8px; font-size: .8rem; color: #A9B6B0; text-align: right; }
     .farm-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #fff; }
@@ -219,7 +228,7 @@
 
     /* ---- 動く背景：波板（トタン）の山と、その上をゆっくり流れる光 ----
        色の帯（無料・鶏舎・電話）にだけ使う。白い面は読みやすさ優先で動かさない */
-    .metal { position: relative; overflow: hidden; isolation: isolate; }
+    .metal { position: relative; overflow: clip; isolation: isolate; }
     .metal::before {   /* 波板の山：細い明暗の縦すじ */
       content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
       background: repeating-linear-gradient(90deg,
@@ -235,7 +244,7 @@
     .farm.metal::after { animation-delay: -3s; }
     .call.metal::after { animation-delay: -6s; animation-duration: 11s; }
     @keyframes metal-sheen { 0% { transform: translateX(-120%) skewX(-12deg); } 70%, 100% { transform: translateX(330%) skewX(-12deg); } }
-    @media (prefers-reduced-motion: reduce) { .metal::after { animation: none; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .metal::after { animation: none; opacity: 0; } .farm-pin { height: auto; } .farm-stick { position: static; height: auto; } }
 
     /* よくある質問 */
     .faq details { border-bottom: 1px solid var(--line); }
@@ -374,10 +383,14 @@
           <h2>鶏舎・畜舎、倉庫の<br />広い屋根と外壁も</h2>
           <p class="lead">養鶏場の鶏舎や畜舎、倉庫や作業場のように、面積の広い建物の板金工事もお受けしています。屋根全体の張り替えから、台風で傷んだ一部の補修まで、建物と使い方に合わせてご提案します。</p>
         </div>
+        <div class="farm-pin">
+        <div class="farm-stick">
         <figure class="farm-fig">
           <video class="farm-vid" muted playsinline preload="none" poster="assets/farm-1.webp" data-src="assets/vid/farm.mp4" aria-label="鶏舎の模型。サビた屋根が、職人の手で新しい金属板に張り替わっていく"></video>
           <figcaption>イメージ（模型）　スクロールすると、屋根が張り替わります</figcaption>
         </figure>
+        </div>
+        </div>
         <ul class="farm-list">
           <li><b>屋根・外壁の張り替え</b>サビや穴が広がった屋根や外壁を、新しい金属板に張り替えます。</li>
           <li><b>台風・強風のあとの補修</b>めくれた屋根や外れた外壁を、広がる前に直します。</li>
@@ -573,7 +586,7 @@
     });
 
 
-    // 鶏舎の模型動画：欄が画面を通り過ぎるあいだに、0秒→最後まで進める（スクロールで張り替えが進む）
+    // 鶏舎の模型動画：画面に止めたまま、スクロールした分だけ再生する（張り替えが終わると止まりが外れる）
     (() => {
       const v = document.querySelector('.farm-vid');
       if (!v) return;
@@ -591,9 +604,11 @@
       function update() {
         ticking = false;
         if (!ready) return;
-        const r = v.getBoundingClientRect(), vh = innerHeight;
-        // 動画の下端が画面に入ったとき0、上端が画面の上1/4に来たとき最後
-        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height * 0.5)));
+        // 動画が画面に止まった瞬間に0、止まりが外れる瞬間に最後のコマ
+        const pin = v.closest('.farm-pin'), stick = pin.firstElementChild;
+        const r = pin.getBoundingClientRect(), head = stick.getBoundingClientRect().height;
+        const top = innerHeight - head;   // ヘッダーの高さ
+        const p = Math.min(1, Math.max(0, (top - r.top) / (r.height - head)));
         target = p * (v.duration - 0.05);
         if (!v.seeking && Math.abs(v.currentTime - target) > 0.02) v.currentTime = target;
       }
