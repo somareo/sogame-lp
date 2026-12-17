@@ -113,6 +113,9 @@
     body { margin: 0; font-family: var(--sw-font-body); color: var(--ink); font-size: 16px; -webkit-font-smoothing: antialiased; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     h1, h2, h3 { word-break: auto-phrase; text-wrap: balance; }
+    /* 文章の折り返し：語の途中で切らず、最後の行が1〜2文字だけにならないようにする */
+    p, li, td, th, dd, figcaption, .msg, .chip, .sw-copy__body { word-break: auto-phrase; text-wrap: pretty; line-break: strict; }
+    .nw { white-space: nowrap; }
     html { touch-action: manipulation; -webkit-tap-highlight-color: rgba(30, 94, 66, .15); }
     .skip { position: fixed; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; transition: top .15s; }
     .skip:focus { top: 12px; }
@@ -861,7 +864,7 @@
             <ol class="rail">
               <li>お客様</li>
               <li>窓口の会社<small>営業・見積り</small></li>
-              <li><span class="fee">＋手数料</span>下請けの会社<small>現場の管理</small></li>
+              <li><span class="fee">＋手数料</span><span class="nw">下請けの</span><wbr /><span class="nw">会社</span><small>現場の管理</small></li>
               <li class="is-craft"><span class="fee">＋管理費</span>地元の職人<small>実際の工事</small></li>
             </ol>
           </div>
@@ -1234,6 +1237,36 @@
           if (chips.every(x => x.disabled)) { end.hidden = false; chat.appendChild(end); document.querySelector(".chips").hidden = true; }
         }, reduce ? 0 : 900);
       }));
+    })();
+  </script>
+  <script>
+    // 文や行の終わりの数文字をひとまとめにして、1〜2文字だけの行ができないようにする（Safariなど text-wrap: pretty が効かないブラウザ向け）
+    (() => {
+      const SEL = 'p, li, td, th, dd, figcaption, h2, h3, strong, b, small, .msg, .chip, .sw-copy__title, .sw-copy__body';
+      const N = 4;
+      const isBlock = el => el && el.nodeType === 1 && el.tagName !== 'BR' && getComputedStyle(el).display !== 'inline';
+      const endsLine = t => { let n = t.nextSibling; while (n && n.nodeType === 3 && !n.data.trim()) n = n.nextSibling; return !n || n.nodeName === 'BR' || isBlock(n); };
+      const glue = root => {
+        root.querySelectorAll(SEL).forEach(el => {
+          if (el.closest('.nw, .sr-only, script, style')) return;
+          const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const list = []; let t;
+          while ((t = w.nextNode())) if (t.parentElement.closest(SEL) === el || t.parentElement === el) list.push(t);
+          list.forEach(t => {
+            const parts = t.data.split('\n'); if (parts.length === 1 && !endsLine(t)) return;
+            const frag = document.createDocumentFragment(); let changed = false;
+            parts.forEach((seg, i) => {
+              const last = i === parts.length - 1, body = seg.replace(/\s+$/, ''), tail = seg.slice(body.length);
+              if ((last ? endsLine(t) : true) && body.length > N + 2) {
+                frag.append(body.slice(0, -N)); const sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = body.slice(-N); frag.append(sp, tail); changed = true;
+              } else frag.append(seg);
+              if (!last) frag.append('\n');
+            });
+            if (changed) t.replaceWith(frag);
+          });
+        });
+      };
+      const run = () => glue(document.body);
+      if (document.readyState === 'complete') run(); else addEventListener('load', run);
     })();
   </script>
 </body>
