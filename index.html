@@ -553,6 +553,13 @@
     .farm-pin { height: auto; }
     .farm-pin::after { content: ""; display: block; height: 110vh; }   /* 止まっている間にスクロールする量 */
     .farm-list { margin-top: 0; }
+    /* PC：止まっている間、動画を画面の縦中央に置く（動画の高さ＝幅×9/16） */
+    @media (min-width: 861px) {
+      .farm-pin { container-type: inline-size; }
+      .farm-stick {
+        top: calc(var(--header-h) + max(16px, (100vh - var(--header-h) - min(100cqw * 9 / 16, 100vh - var(--header-h) - 70px)) / 2));
+      }
+    }
     @media (prefers-reduced-motion: reduce) { .farm-pin::after { height: 32px; } .farm-stick { position: static; } }
 
     @media (max-width: 860px) {
